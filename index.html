@@ -160,9 +160,10 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhe
       </svg>
     </div>
     <div>
+      <div class="box" id="whoBox" style="display:none;margin-bottom:16px"></div>
       <p id="today" style="display:none;background:var(--tip);color:var(--hlink);border-radius:16px;padding:12px 16px;font-size:20px;font-weight:700;margin:0 0 16px"></p>
-      <h3 class="title" style="font-size:26px;margin-bottom:12px">Choisis ton texte</h3>
-      <div class="cards" id="exList"></div>
+      <div id="exWrap"><h3 class="title" style="font-size:26px;margin-bottom:12px">Choisis ton texte</h3>
+      <div class="cards" id="exList"></div></div>
     </div>
   </div>
 </section>
@@ -200,7 +201,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhe
       </div>
       <div class="fb" id="fb"></div>
       <div class="box" id="testBox" style="display:none">
-        <label class="f" style="font-size:15px;color:var(--soft)">Ton prénom<input id="tName" autocomplete="off" autocorrect="off" style="font-size:20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;min-height:50px"></label>
+        <label class="f" id="tNameWrap" style="font-size:15px;color:var(--soft)">Ton prénom<input id="tName" autocomplete="off" autocorrect="off" style="font-size:20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;min-height:50px"></label>
         <p style="font-size:16px;color:var(--soft);margin:10px 0">Pour enlever un verbe ajouté par erreur, touche la croix ✕ à côté de lui.</p>
         <button class="go" id="bDone" style="width:100%">J'ai fini</button>
       </div>
@@ -300,6 +301,16 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhe
         <div class="row"><button class="primary" id="rLocal">Pour cet iPad seulement</button><button class="go" id="rClass" style="font-size:17px;min-height:46px">Pour toute la classe…</button></div>
         <button class="ghost" id="rFollow">Cet iPad suit à nouveau la classe</button>
       </div>
+      <div class="box" id="clsBox" style="display:none">
+        <h3 class="title" style="font-size:22px">Ma classe (en ligne)</h3>
+        <p style="margin:0;font-size:14px;color:var(--soft)" id="elCount"></p>
+        <label class="f" style="max-width:160px">Classe<select id="elCls"></select></label>
+        <label class="f">Élèves de cette classe — une ligne par élève : <b>Nom ; Prénom</b><textarea id="elTa" rows="8" placeholder="Dupont ; Léa&#10;Martin ; Tom"></textarea></label>
+        <p style="margin:0;font-size:14px;color:var(--soft)">Vous pouvez aussi coller deux colonnes (Nom, Prénom) copiées d'Excel, ou remplir directement l'onglet « Élèves » du tableur Google.</p>
+        <button class="primary" id="elSave">Enregistrer cette classe</button>
+        <div class="row" style="align-items:end"><label class="f">Résultats<select id="resCls"></select></label><button class="ghost" id="resLoad">Voir les résultats</button></div>
+        <div id="resOut" style="overflow-x:auto"></div>
+      </div>
       <div class="box"><h3 class="title" style="font-size:22px">Vérification du texte</h3><div id="tPrev"></div><button class="go" id="tTest">Tester comme un élève</button></div>
       <div class="box">
         <h3 class="title" style="font-size:22px">Mes textes</h3>
@@ -387,19 +398,47 @@ function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){
   if(!s.v2){s.v2=1;s.exercises=s.exercises.filter(x=>{const b=BASE.find(d=>d.id===x.id);return !(b&&b.text===x.text&&b.title===x.title&&b.tk===x.tk&&+b.n===+x.n&&b.mode===x.mode)})}
   return s}
 let store=load();
-const isBase=id=>BASE.some(b=>b.id===id);
+const baseList=()=>(SERVER&&SRV&&SRV.textes&&SRV.textes.length)?SRV.textes:BASE;
+const isBase=id=>baseList().some(b=>b.id===id);
 function allEx(){const own=store.exercises;
-  return [...BASE.map(b=>own.find(o=>o.id===b.id)||(store.hidden.includes(b.id)?null:{...b,base:1})).filter(Boolean),...own.filter(o=>!isBase(o.id))]}
+  return [...baseList().map(b=>own.find(o=>o.id===b.id)||(store.hidden.includes(b.id)?null:{...b,base:1})).filter(Boolean),...own.filter(o=>!isBase(o.id))]}
 /* ---------- réglage du jour (classe = fichier reglages.json sur GitHub ; iPad = local) ---------- */
 let CLASS=null,CLASSST='attente';
 function parseReg(o){if(!o||typeof o!=='object')return null;const raw=String(o.temps||''),t=normT(raw);if(!t||t==='libre')return null;
   let tk=null;if(/^tous/.test(t)||t==='conjugues')tk='all';else{const f=findTense(raw);if(f&&canTarget(f))tk=f.k}
   if(!tk)return {err:'temps inconnu « '+raw+' »'};
   return {tk,mode:/test/i.test(String(o.mode||''))?'test':'train',n:Math.min(5,Math.max(1,+o.nombre||5))}}
+/* ---------- serveur Google Sheets (adresse dans reglages.json : "serveur") ---------- */
+let SERVER=null,SRV=null,SRVST='aucun',TCODE=null;
+const SKEY='chasse-verbes-srv';
+try{SRV=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+const tkOf=raw=>{const t=normT(raw||'');if(/^tous/.test(t)||t==='conjugues')return 'all';const f=findTense(raw||'');return f&&canTarget(f)?f.k:null};
+const labelOf=tk=>TK[tk]?TK[tk].label:'passé composé';
+const fromRow=r=>({id:'s_'+r.id,srvId:String(r.id),title:String(r.titre||'Sans titre'),mode:/test/i.test(String(r.mode||''))?'test':'train',tk:tkOf(String(r.temps||''))||'pc',n:Math.min(5,Math.max(1,+r.nombre||5)),auto:!r.consigne,consigne:String(r.consigne||''),text:String(r.texte||''),srv:1});
+const CLASSES=['P1','P2','P3','P4','P5','P6'];
+const normCls=c=>{const m=String(c||'').toUpperCase().match(/P?\s*([1-6])/);return m?'P'+m[1]:String(c||'').trim()};
+const normEl=e=>typeof e==='string'?{c:'',n:'',p:e.trim()}:{c:normCls(e.classe||e.c),n:String(e.nom||e.n||'').trim(),p:String(e.prenom||e['prénom']||e.p||'').trim()};
+const fullName=e=>e?[e.p,e.n].filter(Boolean).join(' '):'';
+const elKey=e=>e.c+'|'+e.n+'|'+e.p;
+const sortEl=(a,b)=>a.n.localeCompare(b.n,'fr')||a.p.localeCompare(b.p,'fr');
+function takeConfig(j){SRV={reglage:j.reglage,textes:(j.textes||[]).map(fromRow),eleves:(j.eleves||[]).map(normEl).filter(e=>e.p||e.n)};try{localStorage.setItem(SKEY,JSON.stringify(SRV))}catch(e){}SRVST='ok'}
+async function post(o){const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return r.json()}
 async function loadClass(){
-  try{const r=await fetch('reglages.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const c=parseReg(await r.json());
-    if(c&&c.err){CLASS=null;CLASSST=c.err}else{CLASS=c;CLASSST=c?'ok':'libre'}}catch(e){CLASS=null;CLASSST='absent'}
-  if($('#sHome').classList.contains('on'))renderHome();if($('#sTeach').classList.contains('on'))renderReg()}
+  let jsonReg=null;
+  try{const r=await fetch('reglages.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const o=await r.json();SERVER=typeof o.serveur==='string'&&/^https:\/\//.test(o.serveur)?o.serveur.trim():null;jsonReg=o}catch(e){}
+  if(SERVER){
+    try{const j=await fetch(SERVER+'?t='+Date.now()).then(r=>r.json());if(!j.ok)throw 0;takeConfig(j)}catch(e){SRVST=SRV?'cache':'erreur'}
+  }else SRVST='aucun';
+  const src=SERVER&&SRV?SRV.reglage:jsonReg;
+  if(!src){CLASS=null;CLASSST='absent'}
+  else{const c=parseReg(src);if(c&&c.err){CLASS=null;CLASSST=c.err}else{CLASS=c;CLASSST=c?'ok':'libre'}}
+  flush();
+  if($('#sHome').classList.contains('on'))renderHome();if($('#sTeach').classList.contains('on'))renderTeach()}
+/* résultats envoyés au tableur (file d'attente si pas de réseau) */
+function sendResult(o){if(!SERVER)return;store.pending=store.pending||[];store.pending.push(o);save();flush()}
+let flushing=false;
+async function flush(){if(!SERVER||flushing||!(store.pending&&store.pending.length))return;flushing=true;
+  try{while(store.pending.length){const j=await post({action:'resultat',...store.pending[0]});if(!j.ok)break;store.pending.shift();save()}}catch(e){}flushing=false}
 const eff=()=>store.local?(store.local.free?null:store.local):CLASS;
 const applied=ex=>{const e=eff();return e?{...ex,tk:e.tk,mode:e.mode,n:e.n,auto:true}:ex};
 const regLabel=e=>(e.tk==='all'?'tous les verbes conjugués':e.tk==='inf'?"les verbes à l'infinitif":'les verbes '+TK[e.tk].art)+(e.mode==='test'?' — en test':' — en entraînement');
@@ -461,11 +500,33 @@ const PLAY='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5l11 7-1
 const subOf=ex=>ex.mode==='test'?(ex.tk==='all'?'tous les verbes conjugués':'tous les verbes '+TK[ex.tk].art):`${+ex.n} verbe${ex.n>1?'s':''} `+(ex.tk==='all'?'conjugués':TK[ex.tk].art);
 function renderHome(){
   const e=eff(),L=allEx().map(applied).filter(ex=>!e||e.tk==='all'||parse(ex.text).groups.some(g=>isT(g,e.tk)));
+  renderWho();
   const td=$('#today');td.style.display=e?'':'none';if(e)td.textContent=`Aujourd'hui, on cherche ${regLabel(e)}.`;
   $('#exList').innerHTML=L.length?L.map(ex=>`<button class="ex" data-id="${esc(ex.id)}"><div><b>${esc(ex.title||'Sans titre')}${ex.mode==='test'?'<span class="badge">Test</span>':''}</b><span>${esc(subOf(ex))}</span></div><span class="play">${PLAY}</span></button>`).join('')
   :'<p class="box">Il n\'y a pas encore de texte. Demande à ton enseignant d\'en ajouter un.</p>';
 }
-$('#exList').addEventListener('click',e=>{const b=e.target.closest('.ex');if(!b)return;const ex=allEx().find(x=>x.id===b.dataset.id);if(ex)start(applied(ex),'sHome')});
+let WHO=null,WHOCLS='';
+const EL=()=>SERVER&&SRV?SRV.eleves:[];
+function renderWho(){
+  const L=EL(),box=$('#whoBox');box.style.display=L.length?'':'none';$('#exWrap').style.display=L.length&&!WHO?'none':'';
+  if(!L.length)return;
+  if(WHO&&!L.some(e=>elKey(e)===elKey(WHO)))WHO=null;
+  if(WHO){box.innerHTML=`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="title" style="font-size:30px;flex:1">Bonjour ${esc(WHO.p||fullName(WHO))} !</span><button class="ghost" data-who="change">Ce n'est pas moi</button></div>`;return}
+  const cls=CLASSES.filter(c=>L.some(e=>e.c===c)).concat([...new Set(L.map(e=>e.c))].filter(c=>c&&!CLASSES.includes(c)).sort());
+  const noCls=L.some(e=>!e.c);if(noCls)cls.push('');
+  if(cls.length===1)WHOCLS=cls[0];
+  let h=`<p class="title" style="font-size:24px;margin:0 0 10px">1. Choisis ta classe</p><div class="row" style="gap:10px">${cls.map(c=>`<button class="${c===WHOCLS?'primary':'ghost'}" data-cls="${esc(c)}" style="flex:0 0 auto;min-width:76px;min-height:56px;font-size:22px">${esc(c||'Autres')}</button>`).join('')}</div>`;
+  if(WHOCLS!==''||noCls&&cls.length===1){const M=L.filter(e=>e.c===WHOCLS).sort(sortEl);
+    h+=`<p class="title" style="font-size:24px;margin:18px 0 10px">2. Touche ton nom</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">${M.map(e=>`<button class="ghost" data-el="${esc(elKey(e))}" style="min-height:56px;font-size:19px;text-align:left"><b>${esc(e.p)}</b> ${esc(e.n)}</button>`).join('')}</div>`}
+  box.innerHTML=h;
+}
+$('#whoBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.who==='change'){WHO=null;WHOCLS='';}
+  else if(b.dataset.cls!==undefined)WHOCLS=b.dataset.cls;
+  else if(b.dataset.el)WHO=EL().find(x=>elKey(x)===b.dataset.el)||null;
+  renderWho()});
+$('#exList').addEventListener('click',e=>{const b=e.target.closest('.ex');if(!b)return;
+  if(EL().length&&!WHO)return;const ex=allEx().find(x=>x.id===b.dataset.id);if(ex)start(applied(ex),'sHome')});
 
 /* ---------- icônes de feedback ---------- */
 const IC={ok:'<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#1f9d5c"/><path d="M10 17.5l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -478,12 +539,12 @@ function fbTo(el,kind,msg,more,btn){el.className='fb on '+kind;el.innerHTML=IC[k
 let P=null;
 function start(ex,from){
   const d=parse(ex.text),test=ex.mode==='test',targets=d.groups.filter(g=>isT(g,ex.tk));
-  P={ex,d,from,test,n:test?targets.length:Math.min(+ex.n,targets.length),sel:new Set(),found:[],items:[],ans:[],err:0,phase:'find',k:0,att:0,res:[],shake:new Set()};
-  $('#pTitle').textContent=ex.title||'';$('#pCons').textContent=consOf(ex);
+  P={name:WHO?fullName(WHO):'',who:WHO,ex,d,from,test,n:test?targets.length:Math.min(+ex.n,targets.length),sel:new Set(),found:[],items:[],ans:[],err:0,phase:'find',k:0,att:0,res:[],shake:new Set()};
+  $('#pTitle').textContent=ex.title||'';$('#pCons').textContent=WHO&&WHO.p?WHO.p+', '+consOf(ex).replace(/^Test : r/,'r').replace(/^./,c=>c.toLowerCase()):consOf(ex);
   $('#pBadge').style.display=test?'':'none';$('#bHelpVerb').style.display=$('#bHelpTense').style.display=test?'none':'';
   $('#bBack').textContent='← Textes';delete $('#bBack').dataset.sure;
   $('#paper').style.display='';$('#inf').classList.remove('on');$('#selBox').style.display='';$('#infTips').style.display='none';
-  $('#testBox').style.display=test?'':'none';$('#tName').value='';$('#bDone').textContent="J'ai fini";delete $('#bDone').dataset.sure;
+  $('#testBox').style.display=test?'':'none';$('#tName').value=WHO?fullName(WHO):'';$('#tNameWrap').style.display=WHO?'none':'';$('#bDone').textContent="J'ai fini";delete $('#bDone').dataset.sure;
   $('#bValid').textContent=test?'Ajouter ce verbe':'Valider ✓';
   $('#fb').className='fb';
   $('#bHelpTense').textContent='Aide : '+(ex.tk==='all'?'verbe conjugué':ex.tk==='inf'?'l\'infinitif':TK[ex.tk]?TK[ex.tk].label:'le temps');
@@ -559,7 +620,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 $('#bDone').onclick=()=>{
   const b=$('#bDone');
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent=P.items.length?'Sûr ? Touche encore pour continuer':'Aucun verbe ajouté. Touche encore pour finir';return}
-  P.sel.clear();P.name=$('#tName').value.trim();
+  P.sel.clear();P.name=$('#tName').value.trim()||(WHO?fullName(WHO):'');
   if(!P.items.length||NOINF(P.ex.tk))return lockTest();
   P.ans=P.items.map(()=>'');startInf();
 };
@@ -620,10 +681,16 @@ function nextInf(){if(P.k<P.n-1){P.k++;showInf()}else end()}
 /* ---------- test : verrouillage et correction ---------- */
 function lockTest(){
   P.phase='lock';try{$('#iIn').blur()}catch(e){}
-  store.lock={exId:P.ex.id,title:P.ex.title,tk:P.ex.tk,text:P.ex.text,name:P.name||'',items:P.items,ans:P.ans,at:Date.now()};save();showLock();
+  store.lock={exId:P.ex.id,title:P.ex.title,tk:P.ex.tk,text:P.ex.text,name:P.name||'',first:P.who?P.who.p:'',items:P.items,ans:P.ans,at:Date.now()};save();
+  try{const G=grade(store.lock),T=G.d.toks,ni=NOINF(P.ex.tk);
+    sendResult({classe:P.who?P.who.c:'',nom:P.who?P.who.n:'',prenom:P.who?P.who.p:(P.name||''),texte:P.ex.title||'',mode:'test',temps:labelOf(P.ex.tk),trouves:G.found,total:G.targets.length,erreurs:G.errs,infinitifs:ni?'':`${G.infGood}/${G.found}`,
+      detail:G.ev.map(e=>joinW(T,e.ids)+' : '+(e.ok?'✓':e.v)+(ni||!e.g?'':' / inf. « '+(e.ans||'—')+' »'+(e.inf==='ok'?' ✓':' ✗'))).join(' ; ')+(G.missed.length?' | oubliés : '+G.missed.map(g=>g.form).join(', '):'')})}catch(e){}
+  showLock();
 }
-function showLock(){$('#lPin').value='';$('#lErr').textContent='';$('#lMsg').textContent=(store.lock.name?store.lock.name+', l':'L')+'ève la main et appelle ton enseignant.';show('sLock')}
-const tryUnlock=()=>{if($('#lPin').value===String(store.pin||'1234')){showCorr(store.lock,true)}else $('#lErr').textContent='Code incorrect.'};
+function showLock(){$('#lPin').value='';$('#lErr').textContent='';$('#lMsg').textContent=((store.lock.first||store.lock.name)?(store.lock.first||store.lock.name)+', l':'L')+'ève la main et appelle ton enseignant.';show('sLock')}
+async function checkCode(c){if(c===String(store.pin||'1234'))return true;
+  if(SERVER){try{const j=await post({action:'login',code:c});if(j.ok){store.pin=c;save();return true}}catch(e){}}return false}
+const tryUnlock=async()=>{const c=$('#lPin').value;$('#lErr').textContent='Vérification…';if(await checkCode(c)){TCODE=c;showCorr(store.lock,true)}else $('#lErr').textContent='Code incorrect.'};
 $('#lOk').onclick=tryUnlock;$('#lPin').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
 
 function evalItem(d,tk,ids){
@@ -680,9 +747,14 @@ $('#cClose').onclick=()=>closeCorr(false);$('#cRedo').onclick=()=>closeCorr(true
 /* ---------- fin (entraînement) ---------- */
 const STAR=f=>`<svg width="64" height="64" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z" fill="${f?'#ffc928':'none'}" stroke="${f?'#e0a800':'#b8c3e6'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 function end(){
-  P.phase='end';const G=P.d.groups,ni=NOINF(P.ex.tk),pts=P.res.reduce((s,r)=>s+(r.st===1?2:r.st===2?1:0),0),max=2*P.n;
+  P.phase='end';
+  {const ni0=NOINF(P.ex.tk),G0=P.d.groups;
+   sendResult({classe:P.who?P.who.c:'',nom:P.who?P.who.n:'',prenom:P.who?P.who.p:(P.name||''),texte:P.ex.title||'',mode:'entrainement',temps:labelOf(P.ex.tk),trouves:P.found.length,total:P.n,erreurs:P.err,
+     infinitifs:ni0?'':`${P.res.filter(r=>r.st===1).length}/${P.n} du 1er coup`,
+     detail:P.found.map((gid,i)=>G0[gid].form+(ni0?'':' → '+(P.res[i]?(P.res[i].st===1?'✓':P.res[i].st===2?'✓ (2e essai)':'✗ « '+P.res[i].ans+' »'):''))).join(' ; ')})}
+  const G=P.d.groups,ni=NOINF(P.ex.tk),pts=P.res.reduce((s,r)=>s+(r.st===1?2:r.st===2?1:0),0),max=2*P.n;
   let st=ni?(P.err<=1?3:P.err<=3?2:1):(pts/max>=.9?3:pts/max>=.6?2:1);if(!ni&&P.err>4&&st>1)st--;
-  $('#eTitle').textContent=P.ex.title||'';$('#eHead').textContent=st===3?'Bravo, champion !':st===2?'Bien joué !':'Bel effort !';
+  $('#eTitle').textContent=P.ex.title||'';const fn=P.who&&P.who.p?', '+P.who.p:'';$('#eHead').textContent=(st===3?'Bravo':st===2?'Bien joué':'Bel effort')+fn+' !';
   $('#eStars').innerHTML=[1,2,3].map(i=>STAR(i<=st)).join('');
   const first=P.res.filter(r=>r.st===1).length;
   $('#eHeadRow').style.display='';
@@ -716,13 +788,15 @@ $('#bHelpTense').onclick=()=>{const t=TK[P.ex.tk];const cap=t.all?'Un verbe conj
 
 /* ---------- espace enseignant ---------- */
 $('#bTeach').onclick=()=>{$('#pinIn').value='';$('#pinErr').textContent='';openM('#mPin');setTimeout(()=>$('#pinIn').focus(),50)};
-const tryPin=()=>{if($('#pinIn').value===String(store.pin||'1234')){$('#mPin').classList.remove('on');if(!cur||!allEx().some(x=>x.id===cur))cur=(allEx()[0]||{}).id||null;renderTeach();show('sTeach')}else $('#pinErr').textContent='Code incorrect.'};
+const tryPin=async()=>{const c=$('#pinIn').value;$('#pinErr').textContent='Vérification…';
+  let ok=false;if(SERVER){try{const j=await post({action:'login',code:c});ok=!!j.ok;if(ok){store.pin=c;save()}}catch(e){ok=c===String(store.pin||'1234')}}else ok=c===String(store.pin||'1234');
+  if(ok){TCODE=c;$('#pinErr').textContent='';$('#mPin').classList.remove('on');if(!cur||!allEx().some(x=>x.id===cur))cur=(allEx()[0]||{}).id||null;renderTeach();show('sTeach')}else $('#pinErr').textContent='Code incorrect.'};
 $('#pinOk').onclick=tryPin;$('#pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
 let cur=null,saveT=null;
 $('#tTense').innerHTML=TENSES.filter(canTarget).map(t=>`<option value="${t.k}">${esc(t.label)}</option>`).join('');
 $('#mTense').innerHTML=TENSES.filter(t=>!t.all).map(t=>`<option value="${t.k}">${esc(t.label)}</option>`).join('');
 const curEx=()=>allEx().find(x=>x.id===cur);
-function ownEx(){let o=store.exercises.find(x=>x.id===cur);if(!o){const b=BASE.find(x=>x.id===cur);if(!b)return null;o=JSON.parse(JSON.stringify(b));store.exercises.push(o)}return o}
+function ownEx(){let o=store.exercises.find(x=>x.id===cur);if(!o){const b=baseList().find(x=>x.id===cur);if(!b)return null;o=JSON.parse(JSON.stringify(b));store.exercises.push(o)}return o}
 function renderTeach(){
   const ex=curEx();
   ['#tTitle','#tMode','#tTense','#tN','#tCons','#tText','#tAutoCons','#mBtn','#tTest'].forEach(s=>$(s).disabled=!ex);
@@ -733,9 +807,10 @@ function renderTeach(){
 }
 function renderList(){
   const own=id=>store.exercises.some(o=>o.id===id);
-  const tag=ex=>!isBase(ex.id)?'ajouté sur cet iPad':own(ex.id)?'texte de base, modifié sur cet iPad':'texte de base';
+  const tag=ex=>!isBase(ex.id)?'seulement sur cet iPad':ex.srv?(own(ex.id)?'texte de la classe, modifié ici (pas encore publié)':'texte de la classe'):own(ex.id)?'texte de base, modifié sur cet iPad':'texte de base';
   $('#tList').innerHTML=(allEx().map(ex=>`<div class="li${ex.id===cur?' cur':''}" data-id="${esc(ex.id)}"><div><b>${esc(ex.title||'Sans titre')}${ex.mode==='test'?' <span class="badge" style="background:var(--tip);color:var(--hlink);font-size:12px">Test</span>':''}</b><small>${esc(subOf(ex))} · ${esc(tag(ex))}</small></div>
-  <button class="ghost" data-a="edit">Modifier</button>${isBase(ex.id)&&own(ex.id)?'<button class="ghost" data-a="orig">Original</button>':''}<button class="ghost" data-a="exp">Code</button><button class="danger" data-a="del">Supprimer</button></div>`).join('')||'<p style="color:var(--soft)">Aucun texte.</p>')
+  <button class="ghost" data-a="edit">Modifier</button>${isBase(ex.id)&&own(ex.id)?'<button class="ghost" data-a="orig">Original</button>':''}${SERVER?`<button class="primary" data-a="pub">${ex.srv&&!own(ex.id)?'Publié ✓':'Publier pour la classe'}</button>`:''}<button class="ghost" data-a="exp">Code</button><button class="danger" data-a="del">${ex.srv?'Supprimer (classe)':'Supprimer'}</button></div>`).join('')||'<p style="color:var(--soft)">Aucun texte.</p>')
+  +(SERVER&&baseList()!==BASE?BASE.filter(x=>!allEx().some(y=>y.title===x.title)).map(ex=>`<div class="li" data-id="${esc(ex.id)}" data-sample="1"><div><b>${esc(ex.title)}</b><small>texte d'exemple · pas visible des élèves</small></div><button class="primary" data-a="pub">Publier pour la classe</button></div>`).join(''):'')
   +(store.hidden.length?`<button class="ghost" data-a="unhide">Réafficher les textes de base supprimés (${store.hidden.length})</button>`:'');
 }
 function renderRes(){
@@ -785,9 +860,13 @@ $('#tBack').onclick=()=>{renderHome();show('sHome')};
 $('#tNew').onclick=()=>{const ex={id:'e'+Date.now(),title:'Nouveau texte',mode:'train',tk:'pc',n:5,auto:true,text:''};store.exercises.push(ex);cur=ex.id;save();renderTeach();$('#tTitle').focus()};
 $('#tList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.a==='unhide'){store.hidden=[];save();renderTeach();return}
-  const id=b.closest('.li').dataset.id,ex=allEx().find(x=>x.id===id);
+  const li=b.closest('.li'),id=li.dataset.id,ex=li.dataset.sample?BASE.find(x=>x.id===id):allEx().find(x=>x.id===id);
+  if(li.dataset.sample){if(b.dataset.a==='pub')publish(ex,b);return}
   if(b.dataset.a==='edit'){cur=id;renderTeach()}
   if(b.dataset.a==='orig'){store.exercises=store.exercises.filter(x=>x.id!==id);save();renderTeach()}
+  if(b.dataset.a==='pub'){if(ex.srv&&!store.exercises.some(o=>o.id===id))return;publish(ex,b);return}
+  if(b.dataset.a==='del'&&ex&&ex.srv){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Supprimer pour toute la classe ?';return}
+    b.textContent='…';post({action:'supprimerTexte',code:TCODE,id:ex.srvId}).then(j=>{if(!j.ok)throw 0;takeConfig(j);store.exercises=store.exercises.filter(x=>x.id!==id);if(cur===id)cur=(allEx()[0]||{}).id||null;save();renderTeach();$('#tSaved').textContent='Texte supprimé pour la classe ✓'}).catch(()=>{$('#tSaved').textContent='Échec de la suppression (réseau ou code)';renderTeach()});return}
   if(b.dataset.a==='del'){if(b.dataset.sure){store.exercises=store.exercises.filter(x=>x.id!==id);if(isBase(id)&&!store.hidden.includes(id))store.hidden.push(id);if(cur===id)cur=(allEx()[0]||{}).id||null;save();renderTeach()}else{b.dataset.sure=1;b.textContent='Confirmer ?'}}
   if(b.dataset.a==='exp'){const o={title:ex.title,mode:ex.mode,tk:ex.tk,n:ex.n,auto:ex.auto,consigne:ex.consigne||'',text:ex.text};
     codeMode='exp';$('#codeH').textContent='Code du texte';$('#codeP').textContent='Copiez ce code et envoyez-le (mail, AirDrop, Teams…) vers un autre iPad, puis utilisez « Importer un code » dans l\'espace enseignant de cet iPad.';
@@ -800,14 +879,19 @@ $('#codeBtn').onclick=async()=>{const ta=$('#codeTa');
   try{const raw=ta.value.trim().replace(/^VERBES:/,'');const o=JSON.parse(decodeURIComponent(escape(atob(raw))));if(typeof o.text!=='string')throw 0;
     const ex={id:'e'+Date.now(),title:String(o.title||'Texte importé'),mode:o.mode==='test'?'test':'train',tk:TK[o.tk]&&canTarget(TK[o.tk])?o.tk:'pc',n:Math.min(5,Math.max(1,+o.n||5)),auto:o.auto!==false,consigne:String(o.consigne||''),text:o.text};
     store.exercises.push(ex);cur=ex.id;save();$('#mCode').classList.remove('on');renderTeach()}catch(e){$('#codeErr').textContent='Ce code n\'est pas valide.'}};
-$('#tPinSave').onclick=()=>{const v=$('#tPin').value.trim();if(v.length<3){$('#tSaved').textContent='Code trop court (3 caractères minimum)';return}store.pin=v;save();$('#tPin').value='';$('#tSaved').textContent='Code changé ✓'};
+$('#tPinSave').onclick=async()=>{const v=$('#tPin').value.trim();if(v.length<3){$('#tSaved').textContent='Code trop court (3 caractères minimum)';return}
+  if(SERVER){try{const j=await post({action:'code',code:TCODE,nouveau:v});if(!j.ok)throw 0;TCODE=v}catch(e){$('#tSaved').textContent='Échec : code non changé sur le serveur';return}}
+  store.pin=v;save();$('#tPin').value='';$('#tSaved').textContent=SERVER?'Code changé pour toute la classe ✓':'Code changé sur cet iPad ✓'};
 
 /* ---------- réglage du jour : interface ---------- */
 $('#rTense').innerHTML='<option value="libre">libre (chaque texte garde son temps)</option>'+TENSES.filter(canTarget).map(t=>`<option value="${t.k}">${esc(t.label)}</option>`).join('');
 function renderReg(){
   const cl=CLASSST==='ok'?'<b>'+esc(regLabel(CLASS))+'</b>':CLASSST==='libre'?'libre (chaque texte garde son propre temps)':CLASSST==='absent'?'pas de fichier reglages.json trouvé sur le site':CLASSST==='attente'?'lecture…':'erreur dans reglages.json : '+esc(CLASSST);
   const lo=!store.local?'suit le réglage de la classe':store.local.free?'<b>réglage personnel : libre</b>':'<b>réglage personnel : '+esc(regLabel(store.local))+'</b>';
-  $('#regState').innerHTML=`<p style="margin:0 0 4px">Toute la classe : ${cl}</p><p style="margin:0 0 10px">Cet iPad : ${lo}</p>`;
+  const sv=!SERVER?'non configuré (réglages via GitHub)':SRVST==='ok'?'<span class="yes">connecté</span> — '+SRV.textes.length+' texte(s), '+SRV.eleves.length+' élève(s)':SRVST==='cache'?'<b style="color:var(--bad)">injoignable</b> — dernière copie utilisée':'<b style="color:var(--bad)">erreur de connexion</b>';
+  $('#rClass').textContent=SERVER?'Enregistrer pour toute la classe':'Pour toute la classe…';
+  $('#clsBox').style.display=SERVER?'':'none';if(SERVER&&SRV){fillElTa();$('#elCount').textContent=CLASSES.map(c=>c+' : '+SRV.eleves.filter(e=>e.c===c).length).join(' · ')}
+  $('#regState').innerHTML=`<p style="margin:0 0 4px">Tableur Google : ${sv}</p><p style="margin:0 0 4px">Toute la classe : ${cl}</p><p style="margin:0 0 10px">Cet iPad : ${lo}</p>`;
   const e=store.local&&!store.local.free?store.local:CLASS;
   if(e){$('#rTense').value=e.tk;$('#rMode').value=e.mode;$('#rN').value=e.n}else $('#rTense').value='libre';
   $('#rFollow').style.display=store.local?'':'none';regFields();
@@ -818,7 +902,32 @@ const regVal=()=>$('#rTense').value==='libre'?{free:true}:{tk:$('#rTense').value
 $('#rLocal').onclick=()=>{store.local=regVal();save();renderTeach();$('#tSaved').textContent='Réglage appliqué à cet iPad ✓'};
 $('#rFollow').onclick=()=>{store.local=null;save();renderTeach();$('#tSaved').textContent='Cet iPad suit la classe ✓'};
 function ghEdit(){const h=location.hostname;if(!/\.github\.io$/.test(h))return null;const repo=location.pathname.split('/').filter(Boolean)[0];return repo?`https://github.com/${h.split('.')[0]}/${repo}/edit/main/reglages.json`:null}
-$('#rClass').onclick=()=>{const v=regVal();
+async function publish(ex,b){
+  b.textContent='Envoi…';const auto=ex.auto||!ex.consigne;
+  try{const j=await post({action:'texte',code:TCODE,id:ex.srvId||'',titre:ex.title,mode:ex.mode==='test'?'test':'entrainement',temps:labelOf(ex.tk),nombre:ex.n,consigne:auto?'':ex.consigne,texte:ex.text});
+    if(!j.ok)throw 0;takeConfig(j);store.exercises=store.exercises.filter(x=>x.id!==ex.id);cur='s_'+j.id;save();renderTeach();$('#tSaved').textContent='Publié pour toute la classe ✓'}
+  catch(e){$('#tSaved').textContent='Échec de l\'envoi (réseau ou code)';renderList()}}
+function fillElTa(){if(document.activeElement===$('#elTa'))return;const c=$('#elCls').value;$('#elTa').value=SRV.eleves.filter(e=>e.c===c).sort(sortEl).map(e=>e.n+' ; '+e.p).join('\n')}
+$('#elCls').innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join('');
+$('#elCls').addEventListener('change',()=>{if(SRV)fillElTa()});
+function parseEl(txt){return txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let parts=l.split(/\t|;/).map(x=>x.trim()).filter(Boolean);
+  if(parts.length<2){const w=l.split(/\s+/);parts=[w.slice(0,-1).join(' '),w[w.length-1]]}return {nom:parts[0]||'',prenom:parts[1]||''}}).filter(e=>e.nom||e.prenom)}
+$('#elSave').onclick=async()=>{const c=$('#elCls').value,L=parseEl($('#elTa').value);$('#elSave').textContent='Envoi…';
+  try{const j=await post({action:'eleves',code:TCODE,classe:c,eleves:L});if(!j.ok)throw 0;takeConfig(j);$('#tSaved').textContent=`Classe ${c} enregistrée (${L.length} élève${L.length>1?'s':''}) ✓`}catch(e){$('#tSaved').textContent='Échec de l\'envoi'}
+  $('#elSave').textContent='Enregistrer cette classe';$('#elTa').blur();renderReg()};
+$('#resCls').innerHTML='<option value="">toutes les classes</option>'+CLASSES.map(c=>`<option>${c}</option>`).join('');
+$('#resCls').addEventListener('change',()=>$('#resLoad').click());
+$('#resLoad').onclick=async()=>{$('#resLoad').textContent='Chargement…';
+  try{const j=await post({action:'resultats',code:TCODE});if(!j.ok)throw 0;const R=j.resultats||[];
+    const f=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('fr-BE')+' '+x.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})};
+    const fc=$('#resCls').value,RR=R.filter(r=>!fc||normCls(r.classe)===fc);
+    $('#resOut').innerHTML=RR.length?`<table class="prev stack"><thead><tr><th>Date</th><th>Classe</th><th>Élève</th><th>Texte</th><th>Mode</th><th>Verbes</th><th>Err.</th><th>Inf.</th></tr></thead><tbody>${RR.slice(0,200).map(r=>`<tr><td>${f(r.date)}</td><td>${esc(r.classe||'')}</td><td><b>${esc(r['prénom'])}</b> ${esc(r.nom||'')}</td><td>${esc(r.texte)}<br><small>${esc(r.temps)}</small></td><td>${esc(r.mode)}</td><td>${esc(r['verbes trouvés'])}/${esc(r['total à trouver'])}</td><td>${esc(r['erreurs de sélection'])}</td><td>${esc(r['infinitifs corrects'])}</td></tr>`).join('')}</tbody></table>`:'<p style="color:var(--soft)">Aucun résultat pour l\'instant.</p>'}
+  catch(e){$('#resOut').innerHTML='<p class="warn">Impossible de charger les résultats.</p>'}$('#resLoad').textContent='Actualiser les résultats'};
+$('#rClass').onclick=async()=>{const v=regVal();
+  if(SERVER){$('#rClass').textContent='Envoi…';
+    try{const j=await post({action:'reglage',code:TCODE,temps:v.free?'libre':labelOf(v.tk),mode:v.mode==='test'?'test':'entrainement',nombre:v.n||5});if(!j.ok)throw 0;takeConfig(j);
+      const c=parseReg(SRV.reglage);CLASS=c&&!c.err?c:null;CLASSST=CLASS?'ok':'libre';renderTeach();$('#tSaved').textContent='Réglage enregistré pour toute la classe ✓'}
+    catch(e){$('#tSaved').textContent='Échec de l\'envoi (réseau ou code)';renderReg()}return}
   const o=v.free?{temps:'libre',mode:'entrainement',nombre:5}:{temps:TK[v.tk].label,mode:v.mode==='test'?'test':'entrainement',nombre:v.n};
   codeMode='reg';$('#codeH').textContent='Réglage pour toute la classe';const link=ghEdit();
   $('#codeP').innerHTML=`<b>1.</b> Touchez « Copier ».<br><b>2.</b> Ouvrez le fichier <b>reglages.json</b> sur GitHub${link?` : <a href="${esc(link)}" target="_blank" rel="noopener">ouvrir reglages.json</a>`:''}, effacez tout son contenu et collez.<br><b>3.</b> Cliquez sur « Commit changes ». Après 1 à 2 minutes, chaque iPad prend le nouveau réglage dès qu'on rouvre l'application.`;
