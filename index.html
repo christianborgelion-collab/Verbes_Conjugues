@@ -16,12 +16,18 @@
    PICTURE: the notebook text itself, words lit up as the child taps them
    COLOUR and TYPE: school-blue bar, white ruled paper, highlighter yellow, green for found; Andika (built for young readers) + Baloo 2
    LAYOUT: landscape — notebook left with the found-verb strip under it, tools column right */
-:root{color-scheme:light dark;
+:root{
+--bg:#e9eefc;--ink:#1b2240;--soft:#5a6386;
+--blue:#2b59c3;--blue2:#1f45a0;--paper:#ffffff;--line:#d3e1f6;
+--margin:#f08a92;--hl:#ffe14d;--hlink:#2a2100;--ok:#1f9d5c;--okbg:#d5f4e2;
+--bad:#d93d4a;--badbg:#fde2e4;--tip:#fff4c2;--card:#ffffff;
+--lh:52px}
+@supports (color: light-dark(#000,#fff)){:root{color-scheme:light dark;
 --bg:light-dark(#e9eefc,#0d1430);--ink:light-dark(#1b2240,#eef1ff);--soft:light-dark(#5a6386,#a9b1d6);
 --blue:#2b59c3;--blue2:light-dark(#1f45a0,#5b85ee);--paper:light-dark(#ffffff,#18213f);--line:light-dark(#d3e1f6,#2b3866);
 --margin:light-dark(#f08a92,#a8434c);--hl:#ffe14d;--hlink:#2a2100;--ok:#1f9d5c;--okbg:light-dark(#d5f4e2,#173f2b);
 --bad:#d93d4a;--badbg:light-dark(#fde2e4,#4a1c22);--tip:light-dark(#fff4c2,#3b3311);--card:light-dark(#ffffff,#1a2446);
---lh:52px}
+--lh:52px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -30,13 +36,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{touch-action:manipulation;cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:0 18px;font-weight:700}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 h1,h2,h3,.title{font-family:"Baloo 2",Andika,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-.screen{display:none;min-height:100dvh;flex-direction:column}.screen.on{display:flex}
+.screen{display:none;min-height:100vh;min-height:100dvh;flex-direction:column}.screen.on{display:flex}
 .bar{background:var(--blue);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(2vw,14px);min-height:66px;flex-wrap:wrap}
 .bar h1{font-size:26px;flex:1}
 .pill{background:rgba(255,255,255,.16);color:#fff}.pill:active{background:rgba(255,255,255,.3)}
 .primary{background:var(--blue);color:#fff}.primary:active{background:var(--blue2)}
 .go{background:var(--ok);color:#fff;font-size:20px;min-height:58px}
-.ghost{background:light-dark(#e3e8f8,#253058);color:var(--ink)}
+.ghost{background:#e3e8f8;background:light-dark(#e3e8f8,#253058);color:var(--ink)}
 .danger{background:var(--badbg);color:var(--bad)}
 /* home */
 .home{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,4vw,56px) max(4vw,16px);align-items:start}
@@ -111,11 +117,11 @@ details{font-size:15px}summary{cursor:pointer;font-weight:700;min-height:40px;di
 code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
 .saved{font-size:14px;opacity:.85}
 /* test */
-.w.tk{background:light-dark(#dbe5ff,#24366e);color:var(--blue2);font-weight:700;cursor:default}
+.w.tk{background:#dbe5ff;background:light-dark(#dbe5ff,#24366e);color:var(--blue2);font-weight:700;cursor:default}
 .w.cg{background:var(--okbg);color:var(--ok);font-weight:700}.w.cr{background:var(--badbg);color:var(--bad);font-weight:700;text-decoration:line-through}
 .w.cm{outline:3px dashed #e08a00;outline-offset:-1px;color:#b86e00;font-weight:700}
 .slots.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:light-dark(#dbe5ff,#24366e);color:var(--blue2);font-weight:700;font-size:20px;border-radius:14px;padding:4px 4px 4px 14px;min-height:52px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#dbe5ff;background:light-dark(#dbe5ff,#24366e);color:var(--blue2);font-weight:700;font-size:20px;border-radius:14px;padding:4px 4px 4px 14px;min-height:52px}
 .chip button{min-height:44px;width:44px;padding:0;background:transparent;color:var(--soft);font-size:22px}
 .badge{background:#fff;color:var(--blue);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
 .ex .badge{background:var(--tip);color:var(--hlink);margin-left:8px;font-size:13px;vertical-align:middle}
@@ -129,15 +135,20 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhe
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{width:18px;height:14px;border-radius:4px;display:inline-block}
 @media(max-width:820px){.corr{grid-template-columns:minmax(0,1fr)}}
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(10,15,40,.55);display:none;place-items:center;padding:20px;z-index:20}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,15,40,.55);display:none;place-items:center;padding:20px;z-index:20}
 .modal.on{display:grid}.mbox{background:var(--card);border-radius:22px;padding:24px 28px;max-width:720px;width:100%;max-height:90dvh;overflow:auto}
 .mbox h2{font-size:32px;color:var(--blue2);margin-bottom:10px}.mbox p,.mbox li{font-size:19px}
 .ex2{background:var(--tip);border-radius:12px;padding:10px 14px}
-#rot{position:fixed;inset:0;background:var(--blue);color:#fff;display:none;place-items:center;text-align:center;z-index:30;padding:30px}
+#rot{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--blue);color:#fff;display:none;place-items:center;text-align:center;z-index:30;padding:30px}
 @media (orientation:portrait) and (pointer:coarse) and (max-width:1100px){#rot:not(.skip){display:grid}}
 @media(max-width:820px){.main,.teach,.home{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.hero h2{font-size:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>
+window.__errs=[];window.onerror=function(msg,src,line,col){window.__errs.push(msg+' (ligne '+line+')');var d=document.getElementById('jsErr');
+if(!d){d=document.createElement('div');d.id='jsErr';d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#fde2e4;color:#8a1020;border:2px solid #d93d4a;border-radius:12px;padding:12px 16px;font:15px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}
+d.innerHTML='<b>Erreur du programme sur cet appareil.</b> Faites une photo de ce message pour l\'enseignant :<br>'+window.__errs.join('<br>')+'<br><small>'+navigator.userAgent+'</small>'};
+</script>
 </head>
 <body>
 
@@ -348,595 +359,1359 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhe
 <h2 style="font-size:34px;margin:12px 0">Tourne ta tablette</h2><p style="font-size:20px">Cette activité se joue en mode paysage.</p><button class="pill" onclick="this.closest('#rot').classList.add('skip')">Continuer quand même</button></div></div>
 
 <script>
+var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 {
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const noAcc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
-const TENSES=[
-{k:'all',label:'tous les verbes conjugués',art:'',al:['tous','conjugue','conjugues'],all:1,h:"Un verbe conjugué change selon la personne (je, tu, il, nous…) et selon le moment (hier, aujourd'hui, demain). Un verbe à l'infinitif (manger, finir, prendre) n'est pas conjugué.",e:"il mange, nous avons fini, elle partira"},
-{k:'pres',label:'présent',art:"au présent de l'indicatif",al:['p','pres','present','indicatif present','ind present'],h:"Le présent dit ce qui se passe maintenant. Le verbe est fait d'un seul mot.",e:"il joue, nous finissons, ils prennent"},
-{k:'imp',label:'imparfait',art:"à l'imparfait de l'indicatif",al:['imp','imparf'],h:"L'imparfait raconte le passé, souvent ce qui durait ou se répétait. Un seul mot, qui se termine par -ais, -ais, -ait, -ions, -iez, -aient.",e:"il jouait, nous chantions, ils étaient"},
-{k:'ps',label:'passé simple',art:"au passé simple",al:['ps'],h:"Le passé simple sert à raconter, surtout dans les contes et les romans. Un seul mot.",e:"il marcha, ils finirent, elle prit"},
-{k:'fs',label:'futur simple',art:"au futur simple",al:['fs','futur','fut'],h:"Le futur simple dit ce qui se passera plus tard. Un seul mot, qui se termine par -rai, -ras, -ra, -rons, -rez, -ront.",e:"il jouera, nous irons, ils seront"},
-{k:'pc',label:'passé composé',art:"au passé composé",al:['pc'],c:1,h:"Le passé composé dit ce qui s'est passé. Il a deux mots : l'auxiliaire avoir ou être au présent + le participe passé.",e:"il a joué, elle est partie, nous avons fini"},
-{k:'pqp',label:'plus-que-parfait',art:"au plus-que-parfait",al:['pqp'],c:1,h:"Le plus-que-parfait dit ce qui s'était passé avant un autre moment du passé. Deux mots : avoir ou être à l'imparfait + le participe passé.",e:"il avait joué, elle était partie"},
-{k:'fa',label:'futur antérieur',art:"au futur antérieur",al:['fa'],c:1,h:"Le futur antérieur dit ce qui sera fini avant un moment du futur. Deux mots : avoir ou être au futur simple + le participe passé.",e:"il aura joué, elle sera partie"},
-{k:'pa',label:'passé antérieur',art:"au passé antérieur",al:['pa'],c:1,h:"Le passé antérieur se trouve dans les récits. Deux mots : avoir ou être au passé simple + le participe passé.",e:"il eut joué, elle fut partie"},
-{k:'cp',label:'conditionnel présent',art:"au conditionnel présent",al:['cond','conditionnel','cp','cond present'],h:"Le conditionnel présent dit ce qui pourrait arriver, ou sert à demander poliment. Un seul mot, qui se termine par -rais, -rais, -rait, -rions, -riez, -raient.",e:"je voudrais, il jouerait"},
-{k:'cpa',label:'conditionnel passé',art:"au conditionnel passé",al:['cpa','cond passe'],c:1,h:"Le conditionnel passé dit ce qui aurait pu arriver. Deux mots : avoir ou être au conditionnel présent + le participe passé.",e:"il aurait joué, elle serait partie"},
-{k:'sp',label:'subjonctif présent',art:"au subjonctif présent",al:['subj','subjonctif','sp'],h:"Le subjonctif présent se trouve souvent après « que ».",e:"il faut que tu viennes, je veux qu'il finisse"},
-{k:'ip',label:'impératif présent',art:"à l'impératif présent",al:['imper','imperatif','ip'],h:"L'impératif sert à donner un ordre ou un conseil. Il n'y a pas de sujet devant le verbe !",e:"Range ta chambre ! Finissons ! Prenez vos cahiers."},
-{k:'fp',label:'futur proche',art:"au futur proche",al:['fp'],c:1,h:"Le futur proche dit ce qui va bientôt arriver. Deux mots : aller au présent + un verbe à l'infinitif.",e:"il va jouer, nous allons partir"},
-{k:'pr',label:'passé récent',art:"au passé récent",al:['prec'],c:1,h:"Le passé récent dit ce qui vient juste de se passer : venir de + un verbe à l'infinitif.",e:"il vient de jouer, nous venons de manger"},
-{k:'inf',label:'verbes à l\'infinitif',art:"à l'infinitif",al:['inf','infinitif'],x:1,h:"L'infinitif, c'est le verbe « au repos », comme dans le dictionnaire. Il n'est pas conjugué : il ne change pas avec la personne. Il se termine par -er, -ir, -re ou -oir. On le trouve souvent après un autre verbe ou après « de », « à », « pour ».",e:"je veux manger, il commence à pleuvoir, pour finir"},
-{k:'part',label:'participe',art:"au participe",al:['participe present','participe passe','ppr','pp'],x:1}];
-const TK=Object.fromEntries(TENSES.map(t=>[t.k,t]));
-const normT=s=>noAcc(String(s).toLowerCase()).replace(/[’]/g,"'").replace(/de l'indicatif|indicatif/g,'').replace(/[-_.]/g,' ').replace(/\s+/g,' ').trim();
-const findTense=raw=>{const n=normT(raw);if(!n)return null;return TENSES.find(t=>!t.all&&(normT(t.label)===n||t.al.some(a=>normT(a)===n)))||null};
-const isT=(g,tk)=>g.ids.length>0&&(tk==='all'?(g.t!=='inf'&&g.t!=='part'):g.t===tk);
-const what=tk=>tk==='all'?'un verbe conjugué':tk==='inf'?'un verbe à l\'infinitif':'conjugué '+TK[tk].art;
-const NOINF=tk=>tk==='inf';
-const canTarget=t=>!t.x||t.k==='inf';
-
-/* ---------- exemples ---------- */
-const BASE=[
-{id:'ex1',title:'La sortie au bois',mode:'train',tk:'pc',n:5,auto:true,text:`Mercredi dernier, notre classe {est partie|partir|pc} en excursion au bois. Le car {roulait|rouler|imp} doucement et nous {chantions|chanter|imp} à tue-tête. En {arrivant|arriver|participe}, Léa {a découvert|découvrir|pc} un énorme champignon rouge.
-« Ne le {touche|toucher|impératif} pas ! » {a crié|crier|pc} madame Sophie.
-Ensuite, nous {avons pique-niqué|pique-niquer|pc} près de l'étang. Tom {(n')a (pas) voulu|vouloir|pc} {manger|manger|inf} sa compote. Les canards {s'approchaient|s'approcher|imp} de nous. Au retour, tout le monde {était|être|imp} fatigué, mais nous {avons promis|promettre|pc} de {revenir|revenir|inf} bientôt. Demain, nous {raconterons|raconter|fs} notre aventure aux parents.`},
-{id:'ex2',title:'Le gardien du phare',mode:'train',tk:'imp',n:5,auto:true,text:`Autrefois, un vieux gardien {habitait|habiter|imp} dans le phare. Chaque soir, il {montait|monter|imp} les cent marches et il {allumait|allumer|imp} la grande lampe. Les marins le {remerciaient|remercier|imp} souvent.
-Un jour, une tempête {a éclaté|éclater|pc}. Les vagues {étaient|être|imp} immenses et le vent {soufflait|souffler|imp} très fort. Le gardien {(n')a (pas) eu|avoir|pc} peur : il {a guidé|guider|pc} un petit bateau jusqu'au port.
-Aujourd'hui encore, on {raconte|raconter|présent} son histoire et on {parlera|parler|fs} longtemps de lui.`},
-{id:'ex3',title:'Au marché',mode:'test',tk:'all',n:5,auto:true,text:`Samedi, nous {sommes allés|aller|pc} au marché. Les marchands {criaient|crier|imp} fort et une bonne odeur de pain {flottait|flotter|imp} dans l'air. Papa {(m')a offert|offrir|pc} une grosse pomme rouge. Je la {croquerai|croquer|fs} ce soir !
-Ma sœur {voulait|vouloir|imp} {acheter|acheter|inf} des fleurs, mais elles {coûtaient|coûter|imp} trop cher. Le marché {ferme|fermer|présent} à midi.`}];
-
-/* ---------- stockage ---------- */
-const KEY='chasse-verbes-v1';let mem=null;
-function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(!(s&&Array.isArray(s.exercises)))s=mem||{pin:'1234',exercises:[],v2:1};
-  s.results=s.results||[];s.hidden=s.hidden||[];s.local=s.local||null;
-  s.exercises.forEach(x=>{x.mode=x.mode||'train';if(x.text)x.text=x.text.replace("{(s')approchaient|s'approcher/approcher|imp}","{s'approchaient|s'approcher|imp}")});
-  if(!s.v2){s.v2=1;s.exercises=s.exercises.filter(x=>{const b=BASE.find(d=>d.id===x.id);return !(b&&b.text===x.text&&b.title===x.title&&b.tk===x.tk&&+b.n===+x.n&&b.mode===x.mode)})}
-  return s}
-let store=load();
-const baseList=()=>(SERVER&&SRV&&SRV.textes&&SRV.textes.length)?SRV.textes:BASE;
-const isBase=id=>baseList().some(b=>b.id===id);
-function allEx(){const own=store.exercises;
-  return [...baseList().map(b=>own.find(o=>o.id===b.id)||(store.hidden.includes(b.id)?null:{...b,base:1})).filter(Boolean),...own.filter(o=>!isBase(o.id))]}
-/* ---------- réglage du jour (classe = fichier reglages.json sur GitHub ; iPad = local) ---------- */
-let CLASS=null,CLASSST='attente';
-function parseReg(o){if(!o||typeof o!=='object')return null;const raw=String(o.temps||''),t=normT(raw);if(!t||t==='libre')return null;
-  let tk=null;if(/^tous/.test(t)||t==='conjugues')tk='all';else{const f=findTense(raw);if(f&&canTarget(f))tk=f.k}
-  if(!tk)return {err:'temps inconnu « '+raw+' »'};
-  return {tk,mode:/test/i.test(String(o.mode||''))?'test':'train',n:Math.min(5,Math.max(1,+o.nombre||5))}}
-/* ---------- serveur Google Sheets (adresse dans reglages.json : "serveur") ---------- */
-let SERVER=null,SRV=null,SRVST='aucun',TCODE=null;
-const SKEY='chasse-verbes-srv';
-try{SRV=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
-const tkOf=raw=>{const t=normT(raw||'');if(/^tous/.test(t)||t==='conjugues')return 'all';const f=findTense(raw||'');return f&&canTarget(f)?f.k:null};
-const labelOf=tk=>TK[tk]?TK[tk].label:'passé composé';
-const fromRow=r=>({id:'s_'+r.id,srvId:String(r.id),title:String(r.titre||'Sans titre'),mode:/test/i.test(String(r.mode||''))?'test':'train',tk:tkOf(String(r.temps||''))||'pc',n:Math.min(5,Math.max(1,+r.nombre||5)),auto:!r.consigne,consigne:String(r.consigne||''),text:String(r.texte||''),srv:1});
-const CLASSES=['P1','P2','P3','P4','P5','P6'];
-const normCls=c=>{const m=String(c||'').toUpperCase().match(/P?\s*([1-6])/);return m?'P'+m[1]:String(c||'').trim()};
-const normEl=e=>typeof e==='string'?{c:'',n:'',p:e.trim()}:{c:normCls(e.classe||e.c),n:String(e.nom||e.n||'').trim(),p:String(e.prenom||e['prénom']||e.p||'').trim()};
-const fullName=e=>e?[e.p,e.n].filter(Boolean).join(' '):'';
-const elKey=e=>e.c+'|'+e.n+'|'+e.p;
-const sortEl=(a,b)=>a.n.localeCompare(b.n,'fr')||a.p.localeCompare(b.p,'fr');
-function takeConfig(j){SRV={reglage:j.reglage,textes:(j.textes||[]).map(fromRow),eleves:(j.eleves||[]).map(normEl).filter(e=>e.p||e.n)};try{localStorage.setItem(SKEY,JSON.stringify(SRV))}catch(e){}SRVST='ok'}
-async function post(o){const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return r.json()}
-async function loadClass(){
-  let jsonReg=null;
-  try{const r=await fetch('reglages.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const o=await r.json();SERVER=typeof o.serveur==='string'&&/^https:\/\//.test(o.serveur)?o.serveur.trim():null;jsonReg=o}catch(e){}
-  if(SERVER){
-    try{const j=await fetch(SERVER+'?t='+Date.now()).then(r=>r.json());if(!j.ok)throw 0;takeConfig(j)}catch(e){SRVST=SRV?'cache':'erreur'}
-  }else SRVST='aucun';
-  const src=SERVER&&SRV?SRV.reglage:jsonReg;
-  if(!src){CLASS=null;CLASSST='absent'}
-  else{const c=parseReg(src);if(c&&c.err){CLASS=null;CLASSST=c.err}else{CLASS=c;CLASSST=c?'ok':'libre'}}
-  flush();
-  if($('#sHome').classList.contains('on'))renderHome();if($('#sTeach').classList.contains('on'))renderTeach()}
-/* résultats envoyés au tableur (file d'attente si pas de réseau) */
-function sendResult(o){if(!SERVER)return;store.pending=store.pending||[];store.pending.push(o);save();flush()}
-let flushing=false;
-async function flush(){if(!SERVER||flushing||!(store.pending&&store.pending.length))return;flushing=true;
-  try{while(store.pending.length){const j=await post({action:'resultat',...store.pending[0]});if(!j.ok)break;store.pending.shift();save()}}catch(e){}flushing=false}
-const eff=()=>store.local?(store.local.free?null:store.local):CLASS;
-const applied=ex=>{const e=eff();return e?{...ex,tk:e.tk,mode:e.mode,n:e.n,auto:true}:ex};
-const regLabel=e=>(e.tk==='all'?'tous les verbes conjugués':e.tk==='inf'?"les verbes à l'infinitif":'les verbes '+TK[e.tk].art)+(e.mode==='test'?' — en test':' — en entraînement');
-function save(){mem=store;try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
-function consAuto(ex){const n=+ex.n,t=TK[ex.tk],art=t&&!t.all?' '+t.art:'';
-  if(ex.tk==='inf'){if(ex.mode==='test')return "Test : retrouve tous les verbes à l'infinitif (non conjugués). Touche le verbe, puis appuie sur « Ajouter ce verbe ». Quand tu as fini, appuie sur « J'ai fini ».";
-    return `Trouve ${n} verbe${n>1?'s':''} à l'infinitif (non conjugué${n>1?'s':''}). Touche le verbe, puis appuie sur « Valider ».`}
-  if(ex.mode==='test')return `Test : retrouve tous les verbes conjugués${art}. Touche tous les mots d'un verbe, puis appuie sur « Ajouter ce verbe ». Quand tu as fini, appuie sur « J'ai fini ».`;
-  return `Trouve ${n} verbe${n>1?'s':''} conjugué${n>1?'s':''}${art}. Touche tous les mots du verbe, puis appuie sur « Valider ».`}
-const consOf=ex=>ex.auto||!ex.consigne?consAuto(ex):ex.consigne;
-
-/* ---------- analyse du texte ---------- */
-const ELI=['j','l','m','t','s','n','d','c','qu','jusqu','lorsqu','puisqu','quoiqu'];
-const RE=/([\p{L}\p{N}]+(?:['’‐-][\p{L}\p{N}]+)*['’]?)|([^\p{L}\p{N}]+)/gu;
-function splitEl(w){const out=[];let m;while((m=w.match(/^(\p{L}+)['’](?=.)/u))&&ELI.includes(m[1].toLowerCase())){out.push(w.slice(0,m[0].length));w=w.slice(m[0].length)}out.push(w);return out}
-function parse(text){
-  const toks=[],groups=[],warn=[];
-  const push=(seg,g,v)=>{for(const m of seg.matchAll(RE)){if(m[1]){for(const p of splitEl(m[1]))toks.push({w:1,x:p,g,v})}else toks.push({w:0,x:m[2],g,v:false})}};
-  const reB=/\{([^{}]*)\}/g;let last=0,m;
-  while((m=reB.exec(text))){
-    const before=text.slice(last,m.index);if(/[{}]/.test(before))warn.push('Une accolade { ou } est mal fermée.');
-    push(before,null,false);
-    const parts=m[1].split('|').map(s=>s.trim()),raw=parts[0]||'',t=findTense(parts[2]||'');
-    const g={id:groups.length,raw,form:raw.replace(/\([^()]*\)/g,' ').replace(/\s+/g,' ').trim(),inf:(parts[1]||'').split('/').map(s=>s.trim()).filter(Boolean),tr:parts[2]||'',t:t?t.k:null,ids:[]};
-    groups.push(g);
-    const rp=/\(([^()]*)\)/g;let l2=0,p;
-    while((p=rp.exec(raw))){push(raw.slice(l2,p.index),g.id,true);push(p[1],g.id,false);l2=rp.lastIndex}
-    push(raw.slice(l2),g.id,true);last=reB.lastIndex;
+  let load2 = function() {
+    let s = null;
+    try {
+      s = JSON.parse(localStorage.getItem(KEY));
+    } catch (e) {
+    }
+    if (!(s && Array.isArray(s.exercises))) s = mem || { pin: "1234", exercises: [], v2: 1 };
+    s.results = s.results || [];
+    s.hidden = s.hidden || [];
+    s.local = s.local || null;
+    s.exercises.forEach((x) => {
+      x.mode = x.mode || "train";
+      if (x.text) x.text = x.text.replace("{(s')approchaient|s'approcher/approcher|imp}", "{s'approchaient|s'approcher|imp}");
+    });
+    if (!s.v2) {
+      s.v2 = 1;
+      s.exercises = s.exercises.filter((x) => {
+        const b = BASE.find((d) => d.id === x.id);
+        return !(b && b.text === x.text && b.title === x.title && b.tk === x.tk && +b.n === +x.n && b.mode === x.mode);
+      });
+    }
+    return s;
+  }, allEx2 = function() {
+    const own = store.exercises;
+    return [...baseList().map((b) => own.find((o) => o.id === b.id) || (store.hidden.includes(b.id) ? null : __spreadProps(__spreadValues({}, b), { base: 1 }))).filter(Boolean), ...own.filter((o) => !isBase(o.id))];
+  }, parseReg2 = function(o) {
+    if (!o || typeof o !== "object") return null;
+    const raw = String(o.temps || ""), t = normT(raw);
+    if (!t || t === "libre") return null;
+    let tk = null;
+    if (/^tous/.test(t) || t === "conjugues") tk = "all";
+    else {
+      const f = findTense(raw);
+      if (f && canTarget(f)) tk = f.k;
+    }
+    if (!tk) return { err: "temps inconnu \xAB " + raw + " \xBB" };
+    return { tk, mode: /test/i.test(String(o.mode || "")) ? "test" : "train", n: Math.min(5, Math.max(1, +o.nombre || 5)) };
+  }, takeConfig2 = function(j) {
+    SRV = { reglage: j.reglage, textes: (j.textes || []).map(fromRow), eleves: (j.eleves || []).map(normEl).filter((e) => e.p || e.n) };
+    try {
+      localStorage.setItem(SKEY, JSON.stringify(SRV));
+    } catch (e) {
+    }
+    SRVST = "ok";
+  }, sendResult2 = function(o) {
+    if (!SERVER) return;
+    store.pending = store.pending || [];
+    store.pending.push(o);
+    save2();
+    flush();
+  }, save2 = function() {
+    mem = store;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(store));
+    } catch (e) {
+    }
+  }, consAuto2 = function(ex) {
+    const n = +ex.n, t = TK[ex.tk], art = t && !t.all ? " " + t.art : "";
+    if (ex.tk === "inf") {
+      if (ex.mode === "test") return "Test : retrouve tous les verbes \xE0 l'infinitif (non conjugu\xE9s). Touche le verbe, puis appuie sur \xAB Ajouter ce verbe \xBB. Quand tu as fini, appuie sur \xAB J'ai fini \xBB.";
+      return "Trouve ".concat(n, " verbe").concat(n > 1 ? "s" : "", " \xE0 l'infinitif (non conjugu\xE9").concat(n > 1 ? "s" : "", "). Touche le verbe, puis appuie sur \xAB Valider \xBB.");
+    }
+    if (ex.mode === "test") return "Test : retrouve tous les verbes conjugu\xE9s".concat(art, ". Touche tous les mots d'un verbe, puis appuie sur \xAB Ajouter ce verbe \xBB. Quand tu as fini, appuie sur \xAB J'ai fini \xBB.");
+    return "Trouve ".concat(n, " verbe").concat(n > 1 ? "s" : "", " conjugu\xE9").concat(n > 1 ? "s" : "").concat(art, ". Touche tous les mots du verbe, puis appuie sur \xAB Valider \xBB.");
+  }, splitEl2 = function(w) {
+    const out = [];
+    let m;
+    while ((m = w.match(RE_EL)) && ELI.includes(m[1].toLowerCase())) {
+      out.push(w.slice(0, m[0].length));
+      w = w.slice(m[0].length);
+    }
+    out.push(w);
+    return out;
+  }, parse2 = function(text) {
+    const toks = [], groups = [], warn = [];
+    const push = (seg, g, v) => {
+      for (const m2 of allMatches(RE, seg)) {
+        if (m2[1]) {
+          for (const p of splitEl2(m2[1])) toks.push({ w: 1, x: p, g, v });
+        } else toks.push({ w: 0, x: m2[2], g, v: false });
+      }
+    };
+    const reB = /\{([^{}]*)\}/g;
+    let last = 0, m;
+    while (m = reB.exec(text)) {
+      const before = text.slice(last, m.index);
+      if (/[{}]/.test(before)) warn.push("Une accolade { ou } est mal ferm\xE9e.");
+      push(before, null, false);
+      const parts = m[1].split("|").map((s) => s.trim()), raw = parts[0] || "", t = findTense(parts[2] || "");
+      const g = { id: groups.length, raw, form: raw.replace(/\([^()]*\)/g, " ").replace(/\s+/g, " ").trim(), inf: (parts[1] || "").split("/").map((s) => s.trim()).filter(Boolean), tr: parts[2] || "", t: t ? t.k : null, ids: [] };
+      groups.push(g);
+      const rp = /\(([^()]*)\)/g;
+      let l2 = 0, p;
+      while (p = rp.exec(raw)) {
+        push(raw.slice(l2, p.index), g.id, true);
+        push(p[1], g.id, false);
+        l2 = rp.lastIndex;
+      }
+      push(raw.slice(l2), g.id, true);
+      last = reB.lastIndex;
+    }
+    const rest = text.slice(last);
+    if (/[{}]/.test(rest)) warn.push("Une accolade { ou } est mal ferm\xE9e.");
+    push(rest, null, false);
+    toks.forEach((t, i) => {
+      t.i = i;
+      if (t.w && t.v && t.g != null) groups[t.g].ids.push(i);
+    });
+    for (const g of groups) {
+      if (!g.ids.length) warn.push("\xAB ".concat(g.raw, " \xBB ne contient aucun mot \xE0 s\xE9lectionner."));
+      if (g.tr && !g.t) warn.push("Temps inconnu \xAB ".concat(g.tr, " \xBB pour \xAB ").concat(g.form, " \xBB."));
+    }
+    return { toks, groups, warn };
+  }, partial2 = function(T, g, ids, tk) {
+    const miss = g.ids.filter((i) => !ids.includes(i));
+    if (isT(g, tk)) {
+      if (miss.every((i) => isPron(T[i].x))) return { kind: "pron", msg: "Presque ! N'oublie pas le petit mot \xAB ".concat(joinW(T, miss), " \xBB : c'est un verbe pronominal").concat(g.inf[0] ? " (" + g.inf[0] + ")" : "", "."), more: "Le pronom fait partie du verbe. Touche-le aussi, puis valide." };
+      return { kind: "piece", msg: "Tu as trouv\xE9 un morceau de verbe !", more: "Ce verbe est form\xE9 de ".concat(g.ids.length, " mots. Touche aussi l'autre partie, puis valide.") };
+    }
+    const core = g.ids.filter((i) => !isPron(T[i].x)), aux = core.length > 1 ? core[0] : null, full = joinW(T, g.ids), tn = tName(g);
+    if (aux != null && ids.includes(aux) && !ids.includes(core[core.length - 1]))
+      return { kind: "aux", msg: "Attention : ici, \xAB ".concat(T[aux].x, " \xBB est un auxiliaire. Il fait partie du verbe \xAB ").concat(full, " \xBB").concat(tn ? ", qui est " + tn : "", "."), more: "Un auxiliaire seul ne compte pas : ce n'est donc pas ".concat(what(tk), ".") };
+    return { kind: "part", msg: "\xAB ".concat(joinW(T, ids), " \xBB fait partie du verbe \xAB ").concat(full, " \xBB").concat(tn ? ", qui est " + tn : "", "."), more: "Ce n'est donc pas ".concat(what(tk), ".") };
+  }, show2 = function(id) {
+    document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
+    window.scrollTo(0, 0);
+  }, openM2 = function(id) {
+    $(id).classList.add("on");
+  }, renderHome2 = function() {
+    const e = eff(), L = allEx2().map(applied).filter((ex) => !e || e.tk === "all" || parse2(ex.text).groups.some((g) => isT(g, e.tk)));
+    renderWho2();
+    const td = $("#today");
+    td.style.display = e ? "" : "none";
+    if (e) td.textContent = "Aujourd'hui, on cherche ".concat(regLabel(e), ".");
+    $("#exList").innerHTML = L.length ? L.map((ex) => '<button class="ex" data-id="'.concat(esc(ex.id), '"><div><b>').concat(esc(ex.title || "Sans titre")).concat(ex.mode === "test" ? '<span class="badge">Test</span>' : "", "</b><span>").concat(esc(subOf(ex)), '</span></div><span class="play">').concat(PLAY, "</span></button>")).join("") : "<p class=\"box\">Il n'y a pas encore de texte. Demande \xE0 ton enseignant d'en ajouter un.</p>";
+  }, renderWho2 = function() {
+    const L = EL(), box = $("#whoBox");
+    box.style.display = L.length ? "" : "none";
+    $("#exWrap").style.display = L.length && !WHO ? "none" : "";
+    if (!L.length) return;
+    if (WHO && !L.some((e) => elKey(e) === elKey(WHO))) WHO = null;
+    if (WHO) {
+      box.innerHTML = '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="title" style="font-size:30px;flex:1">Bonjour '.concat(esc(WHO.p || fullName(WHO)), ' !</span><button class="ghost" data-who="change">Ce n\'est pas moi</button></div>');
+      return;
+    }
+    const cls = CLASSES.filter((c) => L.some((e) => e.c === c)).concat([...new Set(L.map((e) => e.c))].filter((c) => c && !CLASSES.includes(c)).sort());
+    const noCls = L.some((e) => !e.c);
+    if (noCls) cls.push("");
+    if (cls.length === 1) WHOCLS = cls[0];
+    let h = '<p class="title" style="font-size:24px;margin:0 0 10px">1. Choisis ta classe</p><div class="row" style="gap:10px">'.concat(cls.map((c) => '<button class="'.concat(c === WHOCLS ? "primary" : "ghost", '" data-cls="').concat(esc(c), '" style="flex:0 0 auto;min-width:76px;min-height:56px;font-size:22px">').concat(esc(c || "Autres"), "</button>")).join(""), "</div>");
+    if (WHOCLS !== "" || noCls && cls.length === 1) {
+      const M = L.filter((e) => e.c === WHOCLS).sort(sortEl);
+      h += '<p class="title" style="font-size:24px;margin:18px 0 10px">2. Touche ton nom</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">'.concat(M.map((e) => '<button class="ghost" data-el="'.concat(esc(elKey(e)), '" style="min-height:56px;font-size:19px;text-align:left"><b>').concat(esc(e.p), "</b> ").concat(esc(e.n), "</button>")).join(""), "</div>");
+    }
+    box.innerHTML = h;
+  }, fbTo2 = function(el, kind, msg, more, btn) {
+    el.className = "fb on " + kind;
+    el.innerHTML = IC[kind] + "<div><p>".concat(msg, "</p>").concat(more ? '<p class="more">'.concat(more, "</p>") : "").concat(btn ? '<button class="primary" data-act="'.concat(btn[0], '">').concat(btn[1], "</button>") : "", "</div>");
+  }, start2 = function(ex, from) {
+    const d = parse2(ex.text), test = ex.mode === "test", targets = d.groups.filter((g) => isT(g, ex.tk));
+    P = { name: WHO ? fullName(WHO) : "", who: WHO, ex, d, from, test, n: test ? targets.length : Math.min(+ex.n, targets.length), sel: /* @__PURE__ */ new Set(), found: [], items: [], ans: [], err: 0, phase: "find", k: 0, att: 0, res: [], shake: /* @__PURE__ */ new Set() };
+    $("#pTitle").textContent = ex.title || "";
+    $("#pCons").textContent = WHO && WHO.p ? WHO.p + ", " + consOf(ex).replace(/^Test : r/, "r").replace(/^./, (c) => c.toLowerCase()) : consOf(ex);
+    $("#pBadge").style.display = test ? "" : "none";
+    $("#bHelpVerb").style.display = $("#bHelpTense").style.display = test ? "none" : "";
+    $("#bBack").textContent = "\u2190 Textes";
+    delete $("#bBack").dataset.sure;
+    $("#paper").style.display = "";
+    $("#inf").classList.remove("on");
+    $("#selBox").style.display = "";
+    $("#infTips").style.display = "none";
+    $("#testBox").style.display = test ? "" : "none";
+    $("#tName").value = WHO ? fullName(WHO) : "";
+    $("#tNameWrap").style.display = WHO ? "none" : "";
+    $("#bDone").textContent = "J'ai fini";
+    delete $("#bDone").dataset.sure;
+    $("#bValid").textContent = test ? "Ajouter ce verbe" : "Valider \u2713";
+    $("#fb").className = "fb";
+    $("#bHelpTense").textContent = "Aide : " + (ex.tk === "all" ? "verbe conjugu\xE9" : ex.tk === "inf" ? "l'infinitif" : TK[ex.tk] ? TK[ex.tk].label : "le temps");
+    renderText2();
+    renderSlots2();
+    renderSel2();
+    show2("sPlay");
+    if (!targets.length) fbTo2($("#fb"), "bad", "Ce texte ne contient aucun verbe cod\xE9 au temps demand\xE9.", "Enseignant : v\xE9rifie le texte dans l'espace enseignant.");
+  }, renderText2 = function() {
+    const T = P.d.toks;
+    $("#txt").innerHTML = T.map((t) => {
+      if (!t.w) return esc(t.x).replace(/\n/g, "<br>");
+      const c = ["w"];
+      if (/['’]$/.test(t.x)) c.push("el");
+      if (P.test && inItem(t.i)) c.push("tk");
+      else if (!P.test && t.v && P.found.includes(t.g)) c.push("ok");
+      else if (P.sel.has(t.i)) c.push("sel");
+      if (P.shake.has(t.i)) c.push("shake");
+      return '<span class="'.concat(c.join(" "), '" data-i="').concat(t.i, '">').concat(esc(t.x), "</span>");
+    }).join("");
+    P.shake.clear();
+  }, renderSel2 = function() {
+    $("#selw").textContent = joinW(P.d.toks, [...P.sel].sort((a, b) => a - b));
+  }, renderSlots2 = function() {
+    const s = $("#slots");
+    if (P.test) {
+      s.className = "slots chips";
+      $("#slotLbl").textContent = P.phase === "find" ? "Mes verbes : ".concat(P.items.length) : "Mes verbes";
+      s.innerHTML = P.items.length ? P.items.map((it, i) => '<span class="chip">'.concat(esc(joinW(P.d.toks, it))).concat(P.phase === "find" ? '<button data-rm="'.concat(i, '" aria-label="Retirer">\u2715</button>') : "&nbsp;&nbsp;", "</span>")).join("") : '<span style="color:var(--soft)">Aucun verbe ajout\xE9 pour l\'instant.</span>';
+      return;
+    }
+    s.className = "slots";
+    s.style.setProperty("--n", P.n || 1);
+    $("#slotLbl").textContent = P.phase === "find" ? "Mes verbes trouv\xE9s : ".concat(P.found.length, " sur ").concat(P.n) : "Les infinitifs";
+    s.innerHTML = Array.from({ length: P.n }, (_, i) => {
+      const gid = P.found[i];
+      if (gid == null) return '<div class="slot">verbe '.concat(i + 1, "</div>");
+      const g = P.d.groups[gid], r = P.res[i];
+      let cls = "slot full", sub = "";
+      if (P.phase === "inf") {
+        if (r) {
+          cls += " s" + r.st;
+          sub = "<small>".concat(esc(r.st ? g.inf[0] || r.ans : g.inf[0])).concat(r.st ? " \u2713" : "", "</small>");
+        } else if (i === P.k) {
+          cls += " cur";
+          sub = "<small>?</small>";
+        }
+      }
+      return '<div class="'.concat(cls, '"><b>').concat(esc(g.form), "</b>").concat(sub, "</div>");
+    }).join("");
+  }, startInf2 = function() {
+    P.phase = "inf";
+    P.k = 0;
+    P.att = 0;
+    $("#paper").style.display = "none";
+    $("#selBox").style.display = "none";
+    $("#testBox").style.display = "none";
+    $("#fb").className = "fb";
+    $("#infTips").style.display = P.test ? "none" : "";
+    $("#inf").classList.add("on");
+    renderSlots2();
+    showInf2();
+  }, contextIds2 = function(ids) {
+    const T = P.d.toks, stop = (t) => !t.w && /[.!?\n]/.test(t.x);
+    let a = ids[0], b = ids[ids.length - 1];
+    while (a > 0 && !stop(T[a - 1])) a--;
+    while (b < T.length - 1 && !stop(T[b])) b++;
+    return T.slice(a, b + 1).map((t) => {
+      const s = esc(t.x).replace(/\n/g, " ");
+      return t.w && ids.includes(t.i) ? "<mark>".concat(s, "</mark>") : s;
+    }).join("").trim();
+  }, showInf2 = function() {
+    const inp = $("#iIn");
+    inp.className = "";
+    inp.disabled = false;
+    $("#iCheck").disabled = false;
+    $("#iFb").className = "fb";
+    if (P.test) {
+      const it = P.items[P.k];
+      $("#iStep").textContent = "Verbe ".concat(P.k + 1, " sur ").concat(P.items.length, " \u2014 \xE9cris son infinitif");
+      $("#iCtx").innerHTML = contextIds2(it);
+      $("#iForm").textContent = joinW(P.d.toks, it);
+      inp.value = P.ans[P.k] || "";
+      $("#iDots").style.display = "none";
+      $("#iPrev").style.display = P.k ? "" : "none";
+      $("#iCheck").textContent = P.k === P.items.length - 1 ? "Terminer le test" : "Suivant \u2192";
+      delete $("#iCheck").dataset.sure;
+    } else {
+      const g = P.d.groups[P.found[P.k]];
+      P.att = 0;
+      $("#iStep").textContent = "Verbe ".concat(P.k + 1, " sur ").concat(P.n, " \u2014 quel est son infinitif ?");
+      $("#iCtx").innerHTML = contextIds2(g.ids);
+      $("#iForm").textContent = g.form;
+      inp.value = "";
+      $("#iDots").style.display = "";
+      $("#iPrev").style.display = "none";
+      $("#iCheck").textContent = "V\xE9rifier";
+      dots2();
+      renderSlots2();
+    }
+    setTimeout(() => {
+      try {
+        inp.focus();
+      } catch (e) {
+      }
+    }, 50);
+  }, dots2 = function() {
+    $("#iDots").innerHTML = "Essais : " + [0, 1].map((i) => '<i class="'.concat(i < P.att ? "x" : "", '"></i>')).join("");
+  }, testNext2 = function() {
+    P.ans[P.k] = $("#iIn").value.trim();
+    if (P.k < P.items.length - 1) {
+      P.k++;
+      return showInf2();
+    }
+    const b = $("#iCheck");
+    if (!b.dataset.sure) {
+      b.dataset.sure = 1;
+      b.textContent = "S\xFBr ? Touche encore";
+      return;
+    }
+    lockTest2();
+  }, check2 = function() {
+    if (P.phase !== "inf" || $("#iIn").disabled) return;
+    if (P.test) return testNext2();
+    const g = P.d.groups[P.found[P.k]], T = P.d.toks, inp = $("#iIn"), a = normA(inp.value), fb = $("#iFb");
+    if (!a) return fbTo2(fb, "info", "\xC9cris l'infinitif dans la case.");
+    const sols = g.inf.map(normA);
+    const done = (st) => {
+      P.res[P.k] = { ans: inp.value.trim(), st };
+      inp.disabled = true;
+      $("#iCheck").disabled = true;
+      renderSlots2();
+      try {
+        inp.blur();
+      } catch (e) {
+      }
+    };
+    const last = P.k === P.n - 1, btn = ["next", last ? "Voir mon r\xE9sultat" : "Verbe suivant \u2192"];
+    if (!sols.length || sols.includes(a)) {
+      inp.className = "right";
+      done(P.att ? 2 : 1);
+      return fbTo2(fb, "ok", "Bravo ! L'infinitif de \xAB ".concat(esc(g.form), " \xBB est \xAB ").concat(esc(g.inf[0] || inp.value.trim()), " \xBB."), "", btn);
+    }
+    P.att++;
+    dots2();
+    inp.className = "wrong";
+    const words = g.ids.map((i) => normA(T[i].x)), AUX = ["avoir", "\xEAtre", "etre", "aller", "venir", "venir de"];
+    let m;
+    const bare = (x) => x.replace(/^(se |s')/, "");
+    if (sols.map(noAcc).includes(noAcc(a))) m = "Presque ! V\xE9rifie bien les accents.";
+    else if (sols.some((x) => x !== bare(x) && bare(x) === a)) m = "Presque ! C'est un verbe pronominal : n'oublie pas \xAB se \xBB ou \xAB s' \xBB devant l'infinitif.";
+    else if (AUX.includes(a) && g.ids.length > 1) m = "Attention : \xAB ".concat(esc(a), " \xBB sert seulement \xE0 construire le temps (c'est l'auxiliaire). Regarde plut\xF4t le mot \xAB ").concat(esc(T[g.ids[g.ids.length - 1]].x), " \xBB.");
+    else if (a === normA(g.form) || words.includes(a)) m = "\xC7a, c'est le verbe conjugu\xE9 du texte. L'infinitif, c'est son \xAB nom \xBB, comme dans le dictionnaire.";
+    else if (!/(er|ir|re|oir)$/.test(noAcc(a))) m = "Un infinitif se termine par -er, -ir, -re ou -oir. Astuce : dis \xAB Il faut \u2026 \xBB devant.";
+    else m = "Ce n'est pas encore le bon verbe. Astuce : compl\xE8te la phrase \xAB Il faut \u2026 \xBB.";
+    if (P.att >= 2) {
+      done(0);
+      return fbTo2(fb, "bad", "La bonne r\xE9ponse \xE9tait : \xAB ".concat(esc(g.inf[0]), " \xBB."), m + " Retiens-le pour la prochaine fois !", btn);
+    }
+    fbTo2(fb, "hint", m, "Essaie encore une fois.");
+    setTimeout(() => {
+      try {
+        inp.focus();
+        inp.select();
+      } catch (e) {
+      }
+    }, 30);
+  }, nextInf2 = function() {
+    if (P.k < P.n - 1) {
+      P.k++;
+      showInf2();
+    } else end2();
+  }, lockTest2 = function() {
+    P.phase = "lock";
+    try {
+      $("#iIn").blur();
+    } catch (e) {
+    }
+    store.lock = { exId: P.ex.id, title: P.ex.title, tk: P.ex.tk, text: P.ex.text, name: P.name || "", first: P.who ? P.who.p : "", items: P.items, ans: P.ans, at: Date.now() };
+    save2();
+    try {
+      const G = grade2(store.lock), T = G.d.toks, ni = NOINF(P.ex.tk);
+      sendResult2({
+        classe: P.who ? P.who.c : "",
+        nom: P.who ? P.who.n : "",
+        prenom: P.who ? P.who.p : P.name || "",
+        texte: P.ex.title || "",
+        mode: "test",
+        temps: labelOf(P.ex.tk),
+        trouves: G.found,
+        total: G.targets.length,
+        erreurs: G.errs,
+        infinitifs: ni ? "" : "".concat(G.infGood, "/").concat(G.found),
+        detail: G.ev.map((e) => joinW(T, e.ids) + " : " + (e.ok ? "\u2713" : e.v) + (ni || !e.g ? "" : " / inf. \xAB " + (e.ans || "\u2014") + " \xBB" + (e.inf === "ok" ? " \u2713" : " \u2717"))).join(" ; ") + (G.missed.length ? " | oubli\xE9s : " + G.missed.map((g) => g.form).join(", ") : "")
+      });
+    } catch (e) {
+    }
+    showLock2();
+  }, showLock2 = function() {
+    $("#lPin").value = "";
+    $("#lErr").textContent = "";
+    $("#lMsg").textContent = (store.lock.first || store.lock.name ? (store.lock.first || store.lock.name) + ", l" : "L") + "\xE8ve la main et appelle ton enseignant.";
+    show2("sLock");
+  }, evalItem2 = function(d, tk, ids) {
+    const T = d.toks, G = d.groups, nonV = ids.filter((i) => !T[i].v), gs = [...new Set(ids.filter((i) => T[i].v).map((i) => T[i].g))];
+    if (!gs.length) return { v: "Ce n'est pas un verbe", ok: false };
+    if (gs.length > 1) return { v: "Plusieurs verbes m\xE9lang\xE9s", ok: false };
+    const g = G[gs[0]];
+    if (nonV.length) return { v: "Mots en trop : " + nonV.map((i) => T[i].x).join(" "), ok: false, g };
+    if (ids.length < g.ids.length) {
+      const r = partial2(T, g, ids, tk), miss = joinW(T, g.ids.filter((i) => !ids.includes(i))), tn = tName(g);
+      if (r.kind === "pron") return { v: "Pronom oubli\xE9 \xAB " + miss + " \xBB (verbe pronominal)", ok: false, g };
+      if (r.kind === "aux") return { v: "Auxiliaire seul \u2014 fait partie de \xAB " + joinW(T, g.ids) + " \xBB" + (tn ? " (" + tn + ")" : ""), ok: false, g };
+      if (r.kind === "part") return { v: "Morceau de \xAB " + joinW(T, g.ids) + " \xBB" + (tn ? " (" + tn + ")" : ""), ok: false, g };
+      return { v: "Verbe incomplet (il manque \xAB " + miss + " \xBB)", ok: false, g };
+    }
+    if (isT(g, tk)) return { v: "Correct", ok: true, g };
+    if (tk === "inf") return { v: g.t === "part" ? "Participe (pas un infinitif)" : "Verbe conjugu\xE9 (pas un infinitif)", ok: false, g };
+    if (g.t === "inf") return { v: "Verbe \xE0 l'infinitif (non conjugu\xE9)", ok: false, g };
+    if (g.t === "part") return { v: "Participe (non conjugu\xE9)", ok: false, g };
+    return { v: "Verbe, mais pas au temps demand\xE9" + (TK[g.t] ? " (il est " + TK[g.t].art + ")" : ""), ok: false, g };
+  }, infOk2 = function(g, ans) {
+    if (!g || !g.inf.length) return null;
+    const a = normA(ans || ""), sols = g.inf.map(normA);
+    if (sols.includes(a)) return "ok";
+    if (a && sols.map(noAcc).includes(noAcc(a))) return "acc";
+    return "ko";
+  }, grade2 = function(r) {
+    const d = parse2(r.text), targets = d.groups.filter((g) => isT(g, r.tk));
+    const ev = r.items.map((ids, i) => {
+      const e = evalItem2(d, r.tk, ids);
+      e.ids = ids;
+      e.ans = r.ans[i] || "";
+      e.inf = e.g ? infOk2(e.g, e.ans) : null;
+      return e;
+    });
+    const okG = new Set(ev.filter((e) => e.ok).map((e) => e.g.id));
+    const missed = targets.filter((g) => !okG.has(g.id));
+    const found = okG.size, errs = ev.filter((e) => !e.ok).length, infGood = ev.filter((e) => e.ok && e.inf === "ok").length;
+    return { d, targets, ev, missed, found, errs, infGood };
+  }, showCorr2 = function(r, live) {
+    C = { r, live };
+    const G = grade2(r), T = G.d.toks;
+    $("#cTitle").textContent = "Correction \u2014 ".concat(r.name || "\xE9l\xE8ve", " \u2014 ").concat(r.title || "");
+    $("#cRedo").style.display = live ? "" : "none";
+    $("#cClose").textContent = live ? "Terminer et d\xE9bloquer" : "\u2190 Retour";
+    const cls = {};
+    G.ev.forEach((e) => e.ids.forEach((i) => cls[i] = e.ok ? "cg" : "cr"));
+    G.missed.forEach((g) => g.ids.forEach((i) => {
+      if (!cls[i]) cls[i] = "cm";
+    }));
+    $("#cTxt").innerHTML = T.map((t) => t.w ? '<span class="w'.concat(cls[t.i] ? " " + cls[t.i] : "", '">').concat(esc(t.x), "</span>") : esc(t.x).replace(/\n/g, "<br>")).join("");
+    const ni = NOINF(r.tk);
+    $("#cTiles").innerHTML = '<div class="tile"><b>'.concat(G.found, " / ").concat(G.targets.length, '</b><span>verbes trouv\xE9s</span></div><div class="tile"><b>').concat(G.errs, "</b><span>s\xE9lection").concat(G.errs > 1 ? "s" : "", " fausse").concat(G.errs > 1 ? "s" : "", "</span></div>") + (ni ? "" : '<div class="tile"><b>'.concat(G.infGood, " / ").concat(G.found, "</b><span>infinitifs corrects</span></div>"));
+    const infCell = (e) => e.inf === "ok" ? '<span class="tag g">\u2713 '.concat(esc(e.ans), "</span>") : e.inf === "acc" ? '<span class="tag r">\u2248 '.concat(esc(e.ans), "</span> <small>(accents ; attendu : ").concat(esc(e.g.inf[0]), ")</small>") : e.inf === "ko" ? '<span class="tag r">\u2717 '.concat(esc(e.ans || "\u2014"), "</span> <small>(attendu : ").concat(esc(e.g.inf[0]), ")</small>") : esc(e.ans || "\u2014");
+    let h = '<table class="stack"><thead><tr><th>S\xE9lection de l\'\xE9l\xE8ve</th><th>Verdict</th>'.concat(ni ? "" : "<th>Infinitif \xE9crit</th>", "</tr></thead><tbody>").concat(G.ev.map((e) => "<tr><td><b>".concat(esc(joinW(T, e.ids)), '</b></td><td><span class="tag ').concat(e.ok ? "g" : "r", '">').concat(e.ok ? "\u2713" : "\u2717", " ").concat(esc(e.v), "</span></td>").concat(ni ? "" : "<td>".concat(infCell(e), "</td>"), "</tr>")).join("") || '<tr><td colspan="3">Aucun verbe s\xE9lectionn\xE9.</td></tr>', "</tbody></table>");
+    h += G.missed.length ? '<p style="margin:6px 0 4px"><b>Verbes oubli\xE9s ('.concat(G.missed.length, ') :</b></p><p style="margin:0">').concat(G.missed.map((g) => '<span class="tag" style="color:#b86e00">'.concat(esc(g.form), "</span> ").concat(ni ? "" : "<small>(".concat(esc(g.inf[0] || ""), ")</small>"))).join(" \xB7 "), "</p>") : '<p class="okmsg">Aucun verbe oubli\xE9.</p>';
+    $("#cBody").innerHTML = h;
+    show2("sCorr");
+  }, closeCorr2 = function(redo) {
+    if (C.live) {
+      const r = store.lock, G = grade2(r);
+      store.results.unshift({ id: "r" + Date.now(), exId: r.exId, title: r.title, tk: r.tk, text: r.text, name: r.name, items: r.items, ans: r.ans, at: r.at, score: "".concat(G.found, "/").concat(G.targets.length), errs: G.errs, inf: NOINF(r.tk) ? "\u2014" : "".concat(G.infGood, "/").concat(G.found) });
+      store.results = store.results.slice(0, 300);
+      store.lock = null;
+      save2();
+      if (redo) {
+        const ex = allEx2().find((x) => x.id === r.exId);
+        if (ex) return start2(applied(ex), "sHome");
+      }
+      renderHome2();
+      show2("sHome");
+    } else {
+      renderTeach2();
+      show2("sTeach");
+    }
+  }, end2 = function() {
+    P.phase = "end";
+    {
+      const ni0 = NOINF(P.ex.tk), G0 = P.d.groups;
+      sendResult2({
+        classe: P.who ? P.who.c : "",
+        nom: P.who ? P.who.n : "",
+        prenom: P.who ? P.who.p : P.name || "",
+        texte: P.ex.title || "",
+        mode: "entrainement",
+        temps: labelOf(P.ex.tk),
+        trouves: P.found.length,
+        total: P.n,
+        erreurs: P.err,
+        infinitifs: ni0 ? "" : "".concat(P.res.filter((r) => r.st === 1).length, "/").concat(P.n, " du 1er coup"),
+        detail: P.found.map((gid, i) => G0[gid].form + (ni0 ? "" : " \u2192 " + (P.res[i] ? P.res[i].st === 1 ? "\u2713" : P.res[i].st === 2 ? "\u2713 (2e essai)" : "\u2717 \xAB " + P.res[i].ans + " \xBB" : ""))).join(" ; ")
+      });
+    }
+    const G = P.d.groups, ni = NOINF(P.ex.tk), pts = P.res.reduce((s, r) => s + (r.st === 1 ? 2 : r.st === 2 ? 1 : 0), 0), max = 2 * P.n;
+    let st = ni ? P.err <= 1 ? 3 : P.err <= 3 ? 2 : 1 : pts / max >= 0.9 ? 3 : pts / max >= 0.6 ? 2 : 1;
+    if (!ni && P.err > 4 && st > 1) st--;
+    $("#eTitle").textContent = P.ex.title || "";
+    const fn = P.who && P.who.p ? ", " + P.who.p : "";
+    $("#eHead").textContent = (st === 3 ? "Bravo" : st === 2 ? "Bien jou\xE9" : "Bel effort") + fn + " !";
+    $("#eStars").innerHTML = [1, 2, 3].map((i) => STAR(i <= st)).join("");
+    const first = P.res.filter((r) => r.st === 1).length;
+    $("#eHeadRow").style.display = "";
+    if (ni) {
+      $("#eSum").textContent = "Tu as trouv\xE9 ".concat(P.n, " verbe").concat(P.n > 1 ? "s" : "", " \xE0 l'infinitif, avec ").concat(P.err, " erreur").concat(P.err > 1 ? "s" : "", ".");
+      $("#eHeadRow").innerHTML = "<th>Verbe trouv\xE9</th><th></th><th></th>";
+      $("#eRows").innerHTML = P.found.map((gid) => "<tr><td><b>".concat(esc(G[gid].form), '</b></td><td></td><td><span class="tag g">\u2713</span></td></tr>')).join("");
+      return show2("sEnd");
+    }
+    $("#eHeadRow").innerHTML = "<th>Verbe trouv\xE9</th><th>Infinitif</th><th>Ta r\xE9ponse</th>";
+    $("#eSum").textContent = "Tu as trouv\xE9 ".concat(P.n, " verbe").concat(P.n > 1 ? "s" : "", " (avec ").concat(P.err, " erreur").concat(P.err > 1 ? "s" : "", " de s\xE9lection) et ").concat(first, " infinitif").concat(first > 1 ? "s" : "", " du premier coup.");
+    $("#eRows").innerHTML = P.found.map((gid, i) => {
+      const g = G[gid], r = P.res[i];
+      const tag = r.st === 1 ? '<span class="tag g">\u2713 du premier coup</span>' : r.st === 2 ? '<span class="tag g">\u2713 au 2e essai</span>' : '<span class="tag r">\u2717 '.concat(esc(r.ans), "</span>");
+      return "<tr><td><b>".concat(esc(g.form), "</b></td><td>").concat(esc(g.inf[0] || ""), "</td><td>").concat(tag, "</td></tr>");
+    }).join("");
+    show2("sEnd");
+  }, ownEx2 = function() {
+    let o = store.exercises.find((x) => x.id === cur);
+    if (!o) {
+      const b = baseList().find((x) => x.id === cur);
+      if (!b) return null;
+      o = JSON.parse(JSON.stringify(b));
+      store.exercises.push(o);
+    }
+    return o;
+  }, renderTeach2 = function() {
+    const ex = curEx();
+    ["#tTitle", "#tMode", "#tTense", "#tN", "#tCons", "#tText", "#tAutoCons", "#mBtn", "#tTest"].forEach((s) => $(s).disabled = !ex);
+    if (ex) {
+      $("#tTitle").value = ex.title || "";
+      $("#tMode").value = ex.mode || "train";
+      $("#tTense").value = ex.tk;
+      $("#tN").value = ex.n;
+      $("#tCons").value = consOf(ex);
+      $("#tText").value = ex.text || "";
+      if (ex.tk !== "all") $("#mTense").value = ex.tk;
+      $("#tNWrap").style.display = ex.mode === "test" ? "none" : "";
+    } else ["#tTitle", "#tCons", "#tText"].forEach((s) => $(s).value = "");
+    renderList2();
+    renderPrev2();
+    renderRes2();
+    renderReg2();
+  }, renderList2 = function() {
+    const own = (id) => store.exercises.some((o) => o.id === id);
+    const tag = (ex) => !isBase(ex.id) ? "seulement sur cet iPad" : ex.srv ? own(ex.id) ? "texte de la classe, modifi\xE9 ici (pas encore publi\xE9)" : "texte de la classe" : own(ex.id) ? "texte de base, modifi\xE9 sur cet iPad" : "texte de base";
+    $("#tList").innerHTML = (allEx2().map((ex) => '<div class="li'.concat(ex.id === cur ? " cur" : "", '" data-id="').concat(esc(ex.id), '"><div><b>').concat(esc(ex.title || "Sans titre")).concat(ex.mode === "test" ? ' <span class="badge" style="background:var(--tip);color:var(--hlink);font-size:12px">Test</span>' : "", "</b><small>").concat(esc(subOf(ex)), " \xB7 ").concat(esc(tag(ex)), '</small></div>\n  <button class="ghost" data-a="edit">Modifier</button>').concat(isBase(ex.id) && own(ex.id) ? '<button class="ghost" data-a="orig">Original</button>' : "").concat(SERVER ? '<button class="primary" data-a="pub">'.concat(ex.srv && !own(ex.id) ? "Publi\xE9 \u2713" : "Publier pour la classe", "</button>") : "", '<button class="ghost" data-a="exp">Code</button><button class="danger" data-a="del">').concat(ex.srv ? "Supprimer (classe)" : "Supprimer", "</button></div>")).join("") || '<p style="color:var(--soft)">Aucun texte.</p>') + (SERVER && baseList() !== BASE ? BASE.filter((x) => !allEx2().some((y) => y.title === x.title)).map((ex) => '<div class="li" data-id="'.concat(esc(ex.id), '" data-sample="1"><div><b>').concat(esc(ex.title), '</b><small>texte d\'exemple \xB7 pas visible des \xE9l\xE8ves</small></div><button class="primary" data-a="pub">Publier pour la classe</button></div>')).join("") : "") + (store.hidden.length ? '<button class="ghost" data-a="unhide">R\xE9afficher les textes de base supprim\xE9s ('.concat(store.hidden.length, ")</button>") : "");
+  }, renderRes2 = function() {
+    const R = store.results;
+    const fmt = (t) => {
+      const d = new Date(t);
+      return d.toLocaleDateString("fr-BE") + " " + d.toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" });
+    };
+    $("#tRes").innerHTML = R.length ? R.slice(0, 60).map((r) => '<div class="li" data-rid="'.concat(esc(r.id), '"><div><b>').concat(esc(r.name || "Sans pr\xE9nom"), " \u2014 ").concat(esc(r.title || ""), "</b><small>").concat(esc(fmt(r.at)), " \xB7 verbes ").concat(esc(r.score), " \xB7 erreurs ").concat(esc(r.errs), " \xB7 infinitifs ").concat(esc(r.inf), '</small></div><button class="ghost" data-a="see">Voir</button><button class="danger" data-a="rdel">Supprimer</button></div>')).join("") : '<p style="color:var(--soft);margin:0">Aucun test corrig\xE9 pour l\'instant.</p>';
+  }, renderPrev2 = function() {
+    const ex = curEx();
+    if (!ex) {
+      $("#tPrev").innerHTML = "";
+      return;
+    }
+    const d = parse2(ex.text || ""), tg = d.groups.filter((g) => isT(g, ex.tk)), lab = ex.tk === "all" ? "conjugu\xE9(s)" : TK[ex.tk].art, test = ex.mode === "test";
+    let h = "";
+    const noInf = tg.filter((g) => !g.inf.length);
+    if (!tg.length) h += '<div class="warn">Aucun verbe '.concat(esc(lab), " n'est cod\xE9 dans le texte.</div>");
+    else if (test) h += '<div class="okmsg">Test : '.concat(tg.length, " verbe(s) ").concat(esc(lab), " \xE0 retrouver.</div>");
+    else if (tg.length < ex.n) h += '<div class="warn">Seulement '.concat(tg.length, " verbe(s) ").concat(esc(lab), " : l'\xE9l\xE8ve devra en trouver ").concat(tg.length, " au lieu de ").concat(esc(ex.n), ".</div>");
+    else h += '<div class="okmsg">'.concat(tg.length, " verbe(s) ").concat(esc(lab), " dans le texte : l'\xE9l\xE8ve doit en trouver ").concat(esc(ex.n), ".</div>");
+    const ef = eff();
+    if (ef) h += '<div class="okmsg" style="background:var(--tip)">R\xE9glage du jour actif : les \xE9l\xE8ves chercheront '.concat(esc(regLabel(ef)), ", quel que soit le temps choisi ci-contre pour ce texte.</div>");
+    noInf.forEach((g) => h += '<div class="warn">Infinitif manquant pour \xAB '.concat(esc(g.form), " \xBB.</div>"));
+    if (ex.tk !== "all") d.groups.filter((g) => !g.tr).forEach((g) => h += '<div class="warn">Pas de temps indiqu\xE9 pour \xAB '.concat(esc(g.form), " \xBB.</div>"));
+    [...new Set(d.warn)].forEach((w) => h += '<div class="warn">'.concat(esc(w), "</div>"));
+    if (d.groups.length) h += '<table class="prev"><thead><tr><th>Verbe</th><th>Infinitif</th><th>Temps</th><th></th></tr></thead><tbody>'.concat(d.groups.map((g) => "<tr><td><b>".concat(esc(g.form), "</b></td><td>").concat(esc(g.inf.join(" / ")), "</td><td>").concat(esc(g.t ? TK[g.t].label : g.tr || "\u2014"), "</td><td>").concat(isT(g, ex.tk) ? '<span class="yes">demand\xE9</span>' : "", "</td></tr>")).join(""), "</tbody></table>");
+    $("#tPrev").innerHTML = '<div style="display:grid;gap:8px;margin:8px 0">'.concat(h, "</div>");
+  }, changed2 = function() {
+    const ex = ownEx2();
+    if (!ex) return;
+    ex.title = $("#tTitle").value;
+    ex.mode = $("#tMode").value;
+    ex.tk = $("#tTense").value;
+    ex.n = +$("#tN").value;
+    ex.text = $("#tText").value;
+    $("#tNWrap").style.display = ex.mode === "test" ? "none" : "";
+    if (ex.auto) $("#tCons").value = consAuto2(ex);
+    save2();
+    renderList2();
+    renderPrev2();
+    $("#tSaved").textContent = "Enregistr\xE9 \u2713";
+    clearTimeout(saveT);
+    saveT = setTimeout(() => $("#tSaved").textContent = "", 1500);
+  }, renderReg2 = function() {
+    const cl = CLASSST === "ok" ? "<b>" + esc(regLabel(CLASS)) + "</b>" : CLASSST === "libre" ? "libre (chaque texte garde son propre temps)" : CLASSST === "absent" ? "pas de fichier reglages.json trouv\xE9 sur le site" : CLASSST === "attente" ? "lecture\u2026" : "erreur dans reglages.json : " + esc(CLASSST);
+    const lo = !store.local ? "suit le r\xE9glage de la classe" : store.local.free ? "<b>r\xE9glage personnel : libre</b>" : "<b>r\xE9glage personnel : " + esc(regLabel(store.local)) + "</b>";
+    const sv = !SERVER ? "non configur\xE9 (r\xE9glages via GitHub)" : SRVST === "ok" ? '<span class="yes">connect\xE9</span> \u2014 ' + SRV.textes.length + " texte(s), " + SRV.eleves.length + " \xE9l\xE8ve(s)" : SRVST === "cache" ? '<b style="color:var(--bad)">injoignable</b> \u2014 derni\xE8re copie utilis\xE9e' : '<b style="color:var(--bad)">erreur de connexion</b>';
+    $("#rClass").textContent = SERVER ? "Enregistrer pour toute la classe" : "Pour toute la classe\u2026";
+    $("#clsBox").style.display = SERVER ? "" : "none";
+    if (SERVER && SRV) {
+      fillElTa2();
+      $("#elCount").textContent = CLASSES.map((c) => c + " : " + SRV.eleves.filter((e2) => e2.c === c).length).join(" \xB7 ");
+    }
+    $("#regState").innerHTML = '<p style="margin:0 0 4px">Tableur Google : '.concat(sv, '</p><p style="margin:0 0 4px">Toute la classe : ').concat(cl, '</p><p style="margin:0 0 10px">Cet iPad : ').concat(lo, "</p>");
+    const e = store.local && !store.local.free ? store.local : CLASS;
+    if (e) {
+      $("#rTense").value = e.tk;
+      $("#rMode").value = e.mode;
+      $("#rN").value = e.n;
+    } else $("#rTense").value = "libre";
+    $("#rFollow").style.display = store.local ? "" : "none";
+    regFields2();
+  }, regFields2 = function() {
+    const free = $("#rTense").value === "libre";
+    $("#rMode").disabled = $("#rN").disabled = free;
+    $("#rNWrap").style.display = $("#rMode").value === "test" ? "none" : "";
+  }, ghEdit2 = function() {
+    const h = location.hostname;
+    if (!/\.github\.io$/.test(h)) return null;
+    const repo = location.pathname.split("/").filter(Boolean)[0];
+    return repo ? "https://github.com/".concat(h.split(".")[0], "/").concat(repo, "/edit/main/reglages.json") : null;
+  }, fillElTa2 = function() {
+    if (document.activeElement === $("#elTa")) return;
+    const c = $("#elCls").value;
+    $("#elTa").value = SRV.eleves.filter((e) => e.c === c).sort(sortEl).map((e) => e.n + " ; " + e.p).join("\n");
+  }, parseEl2 = function(txt) {
+    return txt.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+      let parts = l.split(/\t|;/).map((x) => x.trim()).filter(Boolean);
+      if (parts.length < 2) {
+        const w = l.split(/\s+/);
+        parts = [w.slice(0, -1).join(" "), w[w.length - 1]];
+      }
+      return { nom: parts[0] || "", prenom: parts[1] || "" };
+    }).filter((e) => e.nom || e.prenom);
+  };
+  var load = load2, allEx = allEx2, parseReg = parseReg2, takeConfig = takeConfig2, sendResult = sendResult2, save = save2, consAuto = consAuto2, splitEl = splitEl2, parse = parse2, partial = partial2, show = show2, openM = openM2, renderHome = renderHome2, renderWho = renderWho2, fbTo = fbTo2, start = start2, renderText = renderText2, renderSel = renderSel2, renderSlots = renderSlots2, startInf = startInf2, contextIds = contextIds2, showInf = showInf2, dots = dots2, testNext = testNext2, check = check2, nextInf = nextInf2, lockTest = lockTest2, showLock = showLock2, evalItem = evalItem2, infOk = infOk2, grade = grade2, showCorr = showCorr2, closeCorr = closeCorr2, end = end2, ownEx = ownEx2, renderTeach = renderTeach2, renderList = renderList2, renderRes = renderRes2, renderPrev = renderPrev2, changed = changed2, renderReg = renderReg2, regFields = regFields2, ghEdit = ghEdit2, fillElTa = fillElTa2, parseEl = parseEl2;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const noAcc = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const TENSES = [
+    { k: "all", label: "tous les verbes conjugu\xE9s", art: "", al: ["tous", "conjugue", "conjugues"], all: 1, h: "Un verbe conjugu\xE9 change selon la personne (je, tu, il, nous\u2026) et selon le moment (hier, aujourd'hui, demain). Un verbe \xE0 l'infinitif (manger, finir, prendre) n'est pas conjugu\xE9.", e: "il mange, nous avons fini, elle partira" },
+    { k: "pres", label: "pr\xE9sent", art: "au pr\xE9sent de l'indicatif", al: ["p", "pres", "present", "indicatif present", "ind present"], h: "Le pr\xE9sent dit ce qui se passe maintenant. Le verbe est fait d'un seul mot.", e: "il joue, nous finissons, ils prennent" },
+    { k: "imp", label: "imparfait", art: "\xE0 l'imparfait de l'indicatif", al: ["imp", "imparf"], h: "L'imparfait raconte le pass\xE9, souvent ce qui durait ou se r\xE9p\xE9tait. Un seul mot, qui se termine par -ais, -ais, -ait, -ions, -iez, -aient.", e: "il jouait, nous chantions, ils \xE9taient" },
+    { k: "ps", label: "pass\xE9 simple", art: "au pass\xE9 simple", al: ["ps"], h: "Le pass\xE9 simple sert \xE0 raconter, surtout dans les contes et les romans. Un seul mot.", e: "il marcha, ils finirent, elle prit" },
+    { k: "fs", label: "futur simple", art: "au futur simple", al: ["fs", "futur", "fut"], h: "Le futur simple dit ce qui se passera plus tard. Un seul mot, qui se termine par -rai, -ras, -ra, -rons, -rez, -ront.", e: "il jouera, nous irons, ils seront" },
+    { k: "pc", label: "pass\xE9 compos\xE9", art: "au pass\xE9 compos\xE9", al: ["pc"], c: 1, h: "Le pass\xE9 compos\xE9 dit ce qui s'est pass\xE9. Il a deux mots : l'auxiliaire avoir ou \xEAtre au pr\xE9sent + le participe pass\xE9.", e: "il a jou\xE9, elle est partie, nous avons fini" },
+    { k: "pqp", label: "plus-que-parfait", art: "au plus-que-parfait", al: ["pqp"], c: 1, h: "Le plus-que-parfait dit ce qui s'\xE9tait pass\xE9 avant un autre moment du pass\xE9. Deux mots : avoir ou \xEAtre \xE0 l'imparfait + le participe pass\xE9.", e: "il avait jou\xE9, elle \xE9tait partie" },
+    { k: "fa", label: "futur ant\xE9rieur", art: "au futur ant\xE9rieur", al: ["fa"], c: 1, h: "Le futur ant\xE9rieur dit ce qui sera fini avant un moment du futur. Deux mots : avoir ou \xEAtre au futur simple + le participe pass\xE9.", e: "il aura jou\xE9, elle sera partie" },
+    { k: "pa", label: "pass\xE9 ant\xE9rieur", art: "au pass\xE9 ant\xE9rieur", al: ["pa"], c: 1, h: "Le pass\xE9 ant\xE9rieur se trouve dans les r\xE9cits. Deux mots : avoir ou \xEAtre au pass\xE9 simple + le participe pass\xE9.", e: "il eut jou\xE9, elle fut partie" },
+    { k: "cp", label: "conditionnel pr\xE9sent", art: "au conditionnel pr\xE9sent", al: ["cond", "conditionnel", "cp", "cond present"], h: "Le conditionnel pr\xE9sent dit ce qui pourrait arriver, ou sert \xE0 demander poliment. Un seul mot, qui se termine par -rais, -rais, -rait, -rions, -riez, -raient.", e: "je voudrais, il jouerait" },
+    { k: "cpa", label: "conditionnel pass\xE9", art: "au conditionnel pass\xE9", al: ["cpa", "cond passe"], c: 1, h: "Le conditionnel pass\xE9 dit ce qui aurait pu arriver. Deux mots : avoir ou \xEAtre au conditionnel pr\xE9sent + le participe pass\xE9.", e: "il aurait jou\xE9, elle serait partie" },
+    { k: "sp", label: "subjonctif pr\xE9sent", art: "au subjonctif pr\xE9sent", al: ["subj", "subjonctif", "sp"], h: "Le subjonctif pr\xE9sent se trouve souvent apr\xE8s \xAB que \xBB.", e: "il faut que tu viennes, je veux qu'il finisse" },
+    { k: "ip", label: "imp\xE9ratif pr\xE9sent", art: "\xE0 l'imp\xE9ratif pr\xE9sent", al: ["imper", "imperatif", "ip"], h: "L'imp\xE9ratif sert \xE0 donner un ordre ou un conseil. Il n'y a pas de sujet devant le verbe !", e: "Range ta chambre ! Finissons ! Prenez vos cahiers." },
+    { k: "fp", label: "futur proche", art: "au futur proche", al: ["fp"], c: 1, h: "Le futur proche dit ce qui va bient\xF4t arriver. Deux mots : aller au pr\xE9sent + un verbe \xE0 l'infinitif.", e: "il va jouer, nous allons partir" },
+    { k: "pr", label: "pass\xE9 r\xE9cent", art: "au pass\xE9 r\xE9cent", al: ["prec"], c: 1, h: "Le pass\xE9 r\xE9cent dit ce qui vient juste de se passer : venir de + un verbe \xE0 l'infinitif.", e: "il vient de jouer, nous venons de manger" },
+    { k: "inf", label: "verbes \xE0 l'infinitif", art: "\xE0 l'infinitif", al: ["inf", "infinitif"], x: 1, h: "L'infinitif, c'est le verbe \xAB au repos \xBB, comme dans le dictionnaire. Il n'est pas conjugu\xE9 : il ne change pas avec la personne. Il se termine par -er, -ir, -re ou -oir. On le trouve souvent apr\xE8s un autre verbe ou apr\xE8s \xAB de \xBB, \xAB \xE0 \xBB, \xAB pour \xBB.", e: "je veux manger, il commence \xE0 pleuvoir, pour finir" },
+    { k: "part", label: "participe", art: "au participe", al: ["participe present", "participe passe", "ppr", "pp"], x: 1 }
+  ];
+  const TK = {};
+  TENSES.forEach((t) => {
+    TK[t.k] = t;
+  });
+  const normT = (s) => noAcc(String(s).toLowerCase()).replace(/[’]/g, "'").replace(/de l'indicatif|indicatif/g, "").replace(/[-_.]/g, " ").replace(/\s+/g, " ").trim();
+  const findTense = (raw) => {
+    const n = normT(raw);
+    if (!n) return null;
+    return TENSES.find((t) => !t.all && (normT(t.label) === n || t.al.some((a) => normT(a) === n))) || null;
+  };
+  const isT = (g, tk) => g.ids.length > 0 && (tk === "all" ? g.t !== "inf" && g.t !== "part" : g.t === tk);
+  const what = (tk) => tk === "all" ? "un verbe conjugu\xE9" : tk === "inf" ? "un verbe \xE0 l'infinitif" : "conjugu\xE9 " + TK[tk].art;
+  const NOINF = (tk) => tk === "inf";
+  const canTarget = (t) => !t.x || t.k === "inf";
+  const BASE = [
+    { id: "ex1", title: "La sortie au bois", mode: "train", tk: "pc", n: 5, auto: true, text: "Mercredi dernier, notre classe {est partie|partir|pc} en excursion au bois. Le car {roulait|rouler|imp} doucement et nous {chantions|chanter|imp} \xE0 tue-t\xEAte. En {arrivant|arriver|participe}, L\xE9a {a d\xE9couvert|d\xE9couvrir|pc} un \xE9norme champignon rouge.\n\xAB Ne le {touche|toucher|imp\xE9ratif} pas ! \xBB {a cri\xE9|crier|pc} madame Sophie.\nEnsuite, nous {avons pique-niqu\xE9|pique-niquer|pc} pr\xE8s de l'\xE9tang. Tom {(n')a (pas) voulu|vouloir|pc} {manger|manger|inf} sa compote. Les canards {s'approchaient|s'approcher|imp} de nous. Au retour, tout le monde {\xE9tait|\xEAtre|imp} fatigu\xE9, mais nous {avons promis|promettre|pc} de {revenir|revenir|inf} bient\xF4t. Demain, nous {raconterons|raconter|fs} notre aventure aux parents." },
+    { id: "ex2", title: "Le gardien du phare", mode: "train", tk: "imp", n: 5, auto: true, text: "Autrefois, un vieux gardien {habitait|habiter|imp} dans le phare. Chaque soir, il {montait|monter|imp} les cent marches et il {allumait|allumer|imp} la grande lampe. Les marins le {remerciaient|remercier|imp} souvent.\nUn jour, une temp\xEAte {a \xE9clat\xE9|\xE9clater|pc}. Les vagues {\xE9taient|\xEAtre|imp} immenses et le vent {soufflait|souffler|imp} tr\xE8s fort. Le gardien {(n')a (pas) eu|avoir|pc} peur : il {a guid\xE9|guider|pc} un petit bateau jusqu'au port.\nAujourd'hui encore, on {raconte|raconter|pr\xE9sent} son histoire et on {parlera|parler|fs} longtemps de lui." },
+    { id: "ex3", title: "Au march\xE9", mode: "test", tk: "all", n: 5, auto: true, text: "Samedi, nous {sommes all\xE9s|aller|pc} au march\xE9. Les marchands {criaient|crier|imp} fort et une bonne odeur de pain {flottait|flotter|imp} dans l'air. Papa {(m')a offert|offrir|pc} une grosse pomme rouge. Je la {croquerai|croquer|fs} ce soir !\nMa s\u0153ur {voulait|vouloir|imp} {acheter|acheter|inf} des fleurs, mais elles {co\xFBtaient|co\xFBter|imp} trop cher. Le march\xE9 {ferme|fermer|pr\xE9sent} \xE0 midi." }
+  ];
+  const KEY = "chasse-verbes-v1";
+  let mem = null;
+  let store = load2();
+  const baseList = () => SERVER && SRV && SRV.textes && SRV.textes.length ? SRV.textes : BASE;
+  const isBase = (id) => baseList().some((b) => b.id === id);
+  let CLASS = null, CLASSST = "attente";
+  let SERVER = null, SRV = null, SRVST = "aucun", TCODE = null;
+  const SKEY = "chasse-verbes-srv";
+  try {
+    SRV = JSON.parse(localStorage.getItem(SKEY));
+  } catch (e) {
   }
-  const rest=text.slice(last);if(/[{}]/.test(rest))warn.push('Une accolade { ou } est mal fermée.');push(rest,null,false);
-  toks.forEach((t,i)=>{t.i=i;if(t.w&&t.v&&t.g!=null)groups[t.g].ids.push(i)});
-  for(const g of groups){if(!g.ids.length)warn.push(`« ${g.raw} » ne contient aucun mot à sélectionner.`);
-    if(g.tr&&!g.t)warn.push(`Temps inconnu « ${g.tr} » pour « ${g.form} ».`)}
-  return {toks,groups,warn};
-}
-const PRON=["se","s'","me","m'","te","t'","nous","vous"];
-const isPron=x=>PRON.includes(x.toLowerCase().replace(/’/g,"'"));
-const tName=g=>g.t&&TK[g.t]?(g.t==='inf'?"à l'infinitif":g.t==='part'?'au participe':TK[g.t].art):'';
-// sélection partielle : renvoie {kind, msg, more} ; kind = 'pron' | 'aux' | 'part' (morceau d'un autre temps) | 'piece'
-function partial(T,g,ids,tk){
-  const miss=g.ids.filter(i=>!ids.includes(i));
-  if(isT(g,tk)){
-    if(miss.every(i=>isPron(T[i].x)))return {kind:'pron',msg:`Presque ! N'oublie pas le petit mot « ${joinW(T,miss)} » : c'est un verbe pronominal${g.inf[0]?' ('+g.inf[0]+')':''}.`,more:'Le pronom fait partie du verbe. Touche-le aussi, puis valide.'};
-    return {kind:'piece',msg:'Tu as trouvé un morceau de verbe !',more:`Ce verbe est formé de ${g.ids.length} mots. Touche aussi l'autre partie, puis valide.`};
+  const tkOf = (raw) => {
+    const t = normT(raw || "");
+    if (/^tous/.test(t) || t === "conjugues") return "all";
+    const f = findTense(raw || "");
+    return f && canTarget(f) ? f.k : null;
+  };
+  const labelOf = (tk) => TK[tk] ? TK[tk].label : "pass\xE9 compos\xE9";
+  const fromRow = (r) => ({ id: "s_" + r.id, srvId: String(r.id), title: String(r.titre || "Sans titre"), mode: /test/i.test(String(r.mode || "")) ? "test" : "train", tk: tkOf(String(r.temps || "")) || "pc", n: Math.min(5, Math.max(1, +r.nombre || 5)), auto: !r.consigne, consigne: String(r.consigne || ""), text: String(r.texte || ""), srv: 1 });
+  const CLASSES = ["P1", "P2", "P3", "P4", "P5", "P6"];
+  const normCls = (c) => {
+    const m = String(c || "").toUpperCase().match(/P?\s*([1-6])/);
+    return m ? "P" + m[1] : String(c || "").trim();
+  };
+  const normEl = (e) => typeof e === "string" ? { c: "", n: "", p: e.trim() } : { c: normCls(e.classe || e.c), n: String(e.nom || e.n || "").trim(), p: String(e.prenom || e["pr\xE9nom"] || e.p || "").trim() };
+  const fullName = (e) => e ? [e.p, e.n].filter(Boolean).join(" ") : "";
+  const elKey = (e) => e.c + "|" + e.n + "|" + e.p;
+  const sortEl = (a, b) => a.n.localeCompare(b.n, "fr") || a.p.localeCompare(b.p, "fr");
+  async function post(o) {
+    const r = await fetch(SERVER, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o) });
+    return r.json();
   }
-  const core=g.ids.filter(i=>!isPron(T[i].x)),aux=core.length>1?core[0]:null,full=joinW(T,g.ids),tn=tName(g);
-  if(aux!=null&&ids.includes(aux)&&!ids.includes(core[core.length-1]))
-    return {kind:'aux',msg:`Attention : ici, « ${T[aux].x} » est un auxiliaire. Il fait partie du verbe « ${full} »${tn?', qui est '+tn:''}.`,more:`Un auxiliaire seul ne compte pas : ce n'est donc pas ${what(tk)}.`};
-  return {kind:'part',msg:`« ${joinW(T,ids)} » fait partie du verbe « ${full} »${tn?', qui est '+tn:''}.`,more:`Ce n'est donc pas ${what(tk)}.`};
-}
-const joinW=(T,ids)=>ids.map((i,k)=>T[i].x+(k<ids.length-1&&!/['’]$/.test(T[i].x)?' ':'')).join('');
-
-/* ---------- navigation ---------- */
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
-function openM(id){$(id).classList.add('on')}
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('on')}));
-
-const PLAY='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg>';
-const subOf=ex=>ex.mode==='test'?(ex.tk==='all'?'tous les verbes conjugués':'tous les verbes '+TK[ex.tk].art):`${+ex.n} verbe${ex.n>1?'s':''} `+(ex.tk==='all'?'conjugués':TK[ex.tk].art);
-function renderHome(){
-  const e=eff(),L=allEx().map(applied).filter(ex=>!e||e.tk==='all'||parse(ex.text).groups.some(g=>isT(g,e.tk)));
-  renderWho();
-  const td=$('#today');td.style.display=e?'':'none';if(e)td.textContent=`Aujourd'hui, on cherche ${regLabel(e)}.`;
-  $('#exList').innerHTML=L.length?L.map(ex=>`<button class="ex" data-id="${esc(ex.id)}"><div><b>${esc(ex.title||'Sans titre')}${ex.mode==='test'?'<span class="badge">Test</span>':''}</b><span>${esc(subOf(ex))}</span></div><span class="play">${PLAY}</span></button>`).join('')
-  :'<p class="box">Il n\'y a pas encore de texte. Demande à ton enseignant d\'en ajouter un.</p>';
-}
-let WHO=null,WHOCLS='';
-const EL=()=>SERVER&&SRV?SRV.eleves:[];
-function renderWho(){
-  const L=EL(),box=$('#whoBox');box.style.display=L.length?'':'none';$('#exWrap').style.display=L.length&&!WHO?'none':'';
-  if(!L.length)return;
-  if(WHO&&!L.some(e=>elKey(e)===elKey(WHO)))WHO=null;
-  if(WHO){box.innerHTML=`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="title" style="font-size:30px;flex:1">Bonjour ${esc(WHO.p||fullName(WHO))} !</span><button class="ghost" data-who="change">Ce n'est pas moi</button></div>`;return}
-  const cls=CLASSES.filter(c=>L.some(e=>e.c===c)).concat([...new Set(L.map(e=>e.c))].filter(c=>c&&!CLASSES.includes(c)).sort());
-  const noCls=L.some(e=>!e.c);if(noCls)cls.push('');
-  if(cls.length===1)WHOCLS=cls[0];
-  let h=`<p class="title" style="font-size:24px;margin:0 0 10px">1. Choisis ta classe</p><div class="row" style="gap:10px">${cls.map(c=>`<button class="${c===WHOCLS?'primary':'ghost'}" data-cls="${esc(c)}" style="flex:0 0 auto;min-width:76px;min-height:56px;font-size:22px">${esc(c||'Autres')}</button>`).join('')}</div>`;
-  if(WHOCLS!==''||noCls&&cls.length===1){const M=L.filter(e=>e.c===WHOCLS).sort(sortEl);
-    h+=`<p class="title" style="font-size:24px;margin:18px 0 10px">2. Touche ton nom</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">${M.map(e=>`<button class="ghost" data-el="${esc(elKey(e))}" style="min-height:56px;font-size:19px;text-align:left"><b>${esc(e.p)}</b> ${esc(e.n)}</button>`).join('')}</div>`}
-  box.innerHTML=h;
-}
-$('#whoBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.who==='change'){WHO=null;WHOCLS='';}
-  else if(b.dataset.cls!==undefined)WHOCLS=b.dataset.cls;
-  else if(b.dataset.el)WHO=EL().find(x=>elKey(x)===b.dataset.el)||null;
-  renderWho()});
-$('#exList').addEventListener('click',e=>{const b=e.target.closest('.ex');if(!b)return;
-  if(EL().length&&!WHO)return;const ex=allEx().find(x=>x.id===b.dataset.id);if(ex)start(applied(ex),'sHome')});
-
-/* ---------- icônes de feedback ---------- */
-const IC={ok:'<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#1f9d5c"/><path d="M10 17.5l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-bad:'<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#d93d4a"/><path d="M11.5 11.5l11 11M22.5 11.5l-11 11" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>',
-hint:'<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#e6b800"/><path d="M17 8a6.5 6.5 0 0 0-3.5 12v2.5h7V20A6.5 6.5 0 0 0 17 8z" fill="#fff"/><rect x="13.5" y="24" width="7" height="2.6" rx="1.3" fill="#fff"/></svg>'};
-IC.info=IC.hint;
-function fbTo(el,kind,msg,more,btn){el.className='fb on '+kind;el.innerHTML=IC[kind]+`<div><p>${msg}</p>${more?`<p class="more">${more}</p>`:''}${btn?`<button class="primary" data-act="${btn[0]}">${btn[1]}</button>`:''}</div>`}
-
-/* ---------- jeu ---------- */
-let P=null;
-function start(ex,from){
-  const d=parse(ex.text),test=ex.mode==='test',targets=d.groups.filter(g=>isT(g,ex.tk));
-  P={name:WHO?fullName(WHO):'',who:WHO,ex,d,from,test,n:test?targets.length:Math.min(+ex.n,targets.length),sel:new Set(),found:[],items:[],ans:[],err:0,phase:'find',k:0,att:0,res:[],shake:new Set()};
-  $('#pTitle').textContent=ex.title||'';$('#pCons').textContent=WHO&&WHO.p?WHO.p+', '+consOf(ex).replace(/^Test : r/,'r').replace(/^./,c=>c.toLowerCase()):consOf(ex);
-  $('#pBadge').style.display=test?'':'none';$('#bHelpVerb').style.display=$('#bHelpTense').style.display=test?'none':'';
-  $('#bBack').textContent='← Textes';delete $('#bBack').dataset.sure;
-  $('#paper').style.display='';$('#inf').classList.remove('on');$('#selBox').style.display='';$('#infTips').style.display='none';
-  $('#testBox').style.display=test?'':'none';$('#tName').value=WHO?fullName(WHO):'';$('#tNameWrap').style.display=WHO?'none':'';$('#bDone').textContent="J'ai fini";delete $('#bDone').dataset.sure;
-  $('#bValid').textContent=test?'Ajouter ce verbe':'Valider ✓';
-  $('#fb').className='fb';
-  $('#bHelpTense').textContent='Aide : '+(ex.tk==='all'?'verbe conjugué':ex.tk==='inf'?'l\'infinitif':TK[ex.tk]?TK[ex.tk].label:'le temps');
-  renderText();renderSlots();renderSel();show('sPlay');
-  if(!targets.length)fbTo($('#fb'),'bad','Ce texte ne contient aucun verbe codé au temps demandé.','Enseignant : vérifie le texte dans l\'espace enseignant.');
-}
-const inItem=i=>P.items.some(it=>it.includes(i));
-function renderText(){
-  const T=P.d.toks;
-  $('#txt').innerHTML=T.map(t=>{if(!t.w)return esc(t.x).replace(/\n/g,'<br>');
-    const c=['w'];if(/['’]$/.test(t.x))c.push('el');
-    if(P.test&&inItem(t.i))c.push('tk');else if(!P.test&&t.v&&P.found.includes(t.g))c.push('ok');else if(P.sel.has(t.i))c.push('sel');
-    if(P.shake.has(t.i))c.push('shake');
-    return `<span class="${c.join(' ')}" data-i="${t.i}">${esc(t.x)}</span>`}).join('');
-  P.shake.clear();
-}
-function renderSel(){$('#selw').textContent=joinW(P.d.toks,[...P.sel].sort((a,b)=>a-b))}
-function renderSlots(){
-  const s=$('#slots');
-  if(P.test){s.className='slots chips';
-    $('#slotLbl').textContent=P.phase==='find'?`Mes verbes : ${P.items.length}`:'Mes verbes';
-    s.innerHTML=P.items.length?P.items.map((it,i)=>`<span class="chip">${esc(joinW(P.d.toks,it))}${P.phase==='find'?`<button data-rm="${i}" aria-label="Retirer">✕</button>`:'&nbsp;&nbsp;'}</span>`).join(''):'<span style="color:var(--soft)">Aucun verbe ajouté pour l\'instant.</span>';return}
-  s.className='slots';s.style.setProperty('--n',P.n||1);
-  $('#slotLbl').textContent=P.phase==='find'?`Mes verbes trouvés : ${P.found.length} sur ${P.n}`:'Les infinitifs';
-  s.innerHTML=Array.from({length:P.n},(_,i)=>{const gid=P.found[i];if(gid==null)return `<div class="slot">verbe ${i+1}</div>`;
-    const g=P.d.groups[gid],r=P.res[i];let cls='slot full',sub='';
-    if(P.phase==='inf'){if(r){cls+=' s'+r.st;sub=`<small>${esc(r.st?g.inf[0]||r.ans:g.inf[0])}${r.st?' ✓':''}</small>`}else if(i===P.k){cls+=' cur';sub='<small>?</small>'}}
-    return `<div class="${cls}"><b>${esc(g.form)}</b>${sub}</div>`}).join('');
-}
-$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||!P.test||P.phase!=='find')return;P.items.splice(+b.dataset.rm,1);renderText();renderSlots()});
-$('#paper').addEventListener('click',e=>{
-  const w=e.target.closest('.w');if(!w||!P||P.phase!=='find')return;
-  const t=P.d.toks[+w.dataset.i];
-  if(P.test){if(inItem(t.i))return}
-  else{if(P.found.length>=P.n)return;
-    if(t.v&&P.found.includes(t.g)){fbTo($('#fb'),'info','Tu as déjà trouvé ce verbe. Cherches-en un autre !');return}}
-  P.sel.has(t.i)?P.sel.delete(t.i):P.sel.add(t.i);renderText();renderSel();
-});
-$('#bClear').onclick=()=>{P.sel.clear();renderText();renderSel()};
-const VHINT="Astuce : un verbe change quand on change le moment (hier, aujourd'hui, demain) ou la personne (je, nous…).";
-$('#bValid').onclick=()=>{
-  if(!P||P.phase!=='find')return;
-  if(P.test){if(!P.sel.size)return;P.items.push([...P.sel].sort((a,b)=>a-b));P.sel.clear();renderText();renderSel();renderSlots();return}
-  if(P.found.length>=P.n)return;
-  const T=P.d.toks,G=P.d.groups,fb=$('#fb'),sel=[...P.sel].sort((a,b)=>a-b),tk=P.ex.tk;
-  if(!sel.length)return fbTo(fb,'info',"Touche d'abord un ou plusieurs mots du texte.");
-  const nonV=sel.filter(i=>!T[i].v),gs=[...new Set(sel.filter(i=>T[i].v).map(i=>T[i].g))];
-  const q=ids=>ids.map(i=>'« '+esc(T[i].x)+' »').join(', ');
-  const bad=(ids,keep)=>{P.err++;ids.forEach(i=>P.shake.add(i));if(!keep)P.sel.clear();else ids.forEach(i=>P.sel.delete(i));renderText();renderSel()};
-  if(!gs.length){const m=sel.length===1?`${q(sel)} n'est pas un verbe.`:'Aucun de ces mots n\'est un verbe.';bad(sel);return fbTo(fb,'bad',m,VHINT)}
-  if(nonV.length){bad(nonV,true);return fbTo(fb,'bad',`${q(nonV)} ${nonV.length>1?'ne font':'ne fait'} pas partie du verbe.`,'Je l\'ai retiré de ta sélection. Regarde si le reste est complet, puis valide.')}
-  if(gs.length>1){bad(sel);return fbTo(fb,'bad','Tu as sélectionné plusieurs verbes en même temps.','Choisis un seul verbe à la fois.')}
-  const g=G[gs[0]];
-  if(sel.length<g.ids.length){const r=partial(T,g,sel,tk);
-    if(r.kind==='pron'||r.kind==='piece')return fbTo(fb,'hint',esc(r.msg),esc(r.more));
-    bad(sel);return fbTo(fb,'bad',esc(r.msg),esc(r.more))}
-  if(isT(g,tk)){
-    P.found.push(g.id);P.sel.clear();renderText();renderSel();renderSlots();
-    if(P.found.length>=P.n)return NOINF(tk)?fbTo(fb,'ok',`Bravo ! Tu as trouvé les ${P.n} verbes.`,'',['fin','Voir mon résultat']):fbTo(fb,'ok',`Bravo ! Tu as trouvé les ${P.n} verbes.`,'Maintenant, donne leur infinitif.',['inf','Continuer →']);
-    return fbTo(fb,'ok',`Bravo ! « ${esc(g.form)} » est bien ${esc(what(tk))}.`,`Encore ${P.n-P.found.length} à trouver.`);
+  async function loadClass() {
+    let jsonReg = null;
+    try {
+      const r = await fetch("reglages.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw 0;
+      const o = await r.json();
+      SERVER = typeof o.serveur === "string" && /^https:\/\//.test(o.serveur) ? o.serveur.trim() : null;
+      jsonReg = o;
+    } catch (e) {
+    }
+    if (SERVER) {
+      try {
+        const j = await fetch(SERVER + "?t=" + Date.now()).then((r) => r.json());
+        if (!j.ok) throw 0;
+        takeConfig2(j);
+      } catch (e) {
+        SRVST = SRV ? "cache" : "erreur";
+      }
+    } else SRVST = "aucun";
+    const src = SERVER && SRV ? SRV.reglage : jsonReg;
+    if (!src) {
+      CLASS = null;
+      CLASSST = "absent";
+    } else {
+      const c = parseReg2(src);
+      if (c && c.err) {
+        CLASS = null;
+        CLASSST = c.err;
+      } else {
+        CLASS = c;
+        CLASSST = c ? "ok" : "libre";
+      }
+    }
+    flush();
+    if ($("#sHome").classList.contains("on")) renderHome2();
+    if ($("#sTeach").classList.contains("on")) renderTeach2();
   }
-  bad(sel);
-  if(tk==='inf'){if(g.t==='part')return fbTo(fb,'bad',`« ${esc(g.form)} » est bien un verbe, mais c'est un participe, pas un infinitif.`,'L\'infinitif se termine par -er, -ir, -re ou -oir.');
-    return fbTo(fb,'bad',`« ${esc(g.form)} » est bien un verbe, mais il est conjugué.`,'Cherche un verbe à l\'infinitif, comme « manger », « finir » ou « prendre ».')}
-  if(g.t==='inf')return fbTo(fb,'bad',`« ${esc(g.form)} » est bien un verbe, mais il n'est pas conjugué : il est à l'infinitif.`,'Cherche un verbe conjugué.');
-  if(g.t==='part')return fbTo(fb,'bad',`« ${esc(g.form)} » est bien un verbe, mais il n'est pas conjugué : c'est un participe.`,'Cherche un verbe conjugué avec son sujet.');
-  fbTo(fb,'bad',`« ${esc(g.form)} » est bien un verbe, bravo ! Mais il n'est pas conjugué ${esc(TK[tk].art)}.`,'Ouvre l\'aide sur le temps si tu hésites, puis cherche encore.');
-};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
-  if(b.dataset.act==='inf')startInf();if(b.dataset.act==='next')nextInf();if(b.dataset.act==='fin')end()});
-
-/* ---------- test : fin de la sélection ---------- */
-$('#bDone').onclick=()=>{
-  const b=$('#bDone');
-  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=P.items.length?'Sûr ? Touche encore pour continuer':'Aucun verbe ajouté. Touche encore pour finir';return}
-  P.sel.clear();P.name=$('#tName').value.trim()||(WHO?fullName(WHO):'');
-  if(!P.items.length||NOINF(P.ex.tk))return lockTest();
-  P.ans=P.items.map(()=>'');startInf();
-};
-
-/* ---------- phase infinitif ---------- */
-function startInf(){P.phase='inf';P.k=0;P.att=0;$('#paper').style.display='none';$('#selBox').style.display='none';$('#testBox').style.display='none';$('#fb').className='fb';$('#infTips').style.display=P.test?'none':'';$('#inf').classList.add('on');renderSlots();showInf()}
-function contextIds(ids){const T=P.d.toks,stop=t=>!t.w&&/[.!?\n]/.test(t.x);let a=ids[0],b=ids[ids.length-1];
-  while(a>0&&!stop(T[a-1]))a--;while(b<T.length-1&&!stop(T[b]))b++;
-  return T.slice(a,b+1).map(t=>{const s=esc(t.x).replace(/\n/g,' ');return t.w&&ids.includes(t.i)?`<mark>${s}</mark>`:s}).join('').trim()}
-function showInf(){
-  const inp=$('#iIn');inp.className='';inp.disabled=false;$('#iCheck').disabled=false;$('#iFb').className='fb';
-  if(P.test){const it=P.items[P.k];
-    $('#iStep').textContent=`Verbe ${P.k+1} sur ${P.items.length} — écris son infinitif`;$('#iCtx').innerHTML=contextIds(it);$('#iForm').textContent=joinW(P.d.toks,it);
-    inp.value=P.ans[P.k]||'';$('#iDots').style.display='none';$('#iPrev').style.display=P.k?'':'none';
-    $('#iCheck').textContent=P.k===P.items.length-1?'Terminer le test':'Suivant →';delete $('#iCheck').dataset.sure;
-  }else{const g=P.d.groups[P.found[P.k]];P.att=0;
-    $('#iStep').textContent=`Verbe ${P.k+1} sur ${P.n} — quel est son infinitif ?`;$('#iCtx').innerHTML=contextIds(g.ids);$('#iForm').textContent=g.form;
-    inp.value='';$('#iDots').style.display='';$('#iPrev').style.display='none';$('#iCheck').textContent='Vérifier';dots();renderSlots()}
-  setTimeout(()=>{try{inp.focus()}catch(e){}},50);
-}
-function dots(){$('#iDots').innerHTML='Essais : '+[0,1].map(i=>`<i class="${i<P.att?'x':''}"></i>`).join('')}
-const normA=s=>s.toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ').trim();
-function testNext(){
-  P.ans[P.k]=$('#iIn').value.trim();
-  if(P.k<P.items.length-1){P.k++;return showInf()}
-  const b=$('#iCheck');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûr ? Touche encore';return}
-  lockTest();
-}
-$('#iPrev').onclick=()=>{if(!P.test||P.k===0)return;P.ans[P.k]=$('#iIn').value.trim();P.k--;showInf()};
-function check(){
-  if(P.phase!=='inf'||$('#iIn').disabled)return;
-  if(P.test)return testNext();
-  const g=P.d.groups[P.found[P.k]],T=P.d.toks,inp=$('#iIn'),a=normA(inp.value),fb=$('#iFb');
-  if(!a)return fbTo(fb,'info',"Écris l'infinitif dans la case.");
-  const sols=g.inf.map(normA);
-  const done=(st)=>{P.res[P.k]={ans:inp.value.trim(),st};inp.disabled=true;$('#iCheck').disabled=true;renderSlots();try{inp.blur()}catch(e){}};
-  const last=P.k===P.n-1,btn=['next',last?'Voir mon résultat':'Verbe suivant →'];
-  if(!sols.length||sols.includes(a)){inp.className='right';done(P.att?2:1);return fbTo(fb,'ok',`Bravo ! L'infinitif de « ${esc(g.form)} » est « ${esc(g.inf[0]||inp.value.trim())} ».`,'',btn)}
-  P.att++;dots();inp.className='wrong';
-  const words=g.ids.map(i=>normA(T[i].x)),AUX=['avoir','être','etre','aller','venir','venir de'];
-  let m;
-  const bare=x=>x.replace(/^(se |s')/,'');
-  if(sols.map(noAcc).includes(noAcc(a)))m='Presque ! Vérifie bien les accents.';
-  else if(sols.some(x=>x!==bare(x)&&bare(x)===a))m=`Presque ! C'est un verbe pronominal : n'oublie pas « se » ou « s' » devant l'infinitif.`;
-  else if(AUX.includes(a)&&g.ids.length>1)m=`Attention : « ${esc(a)} » sert seulement à construire le temps (c'est l'auxiliaire). Regarde plutôt le mot « ${esc(T[g.ids[g.ids.length-1]].x)} ».`;
-  else if(a===normA(g.form)||words.includes(a))m="Ça, c'est le verbe conjugué du texte. L'infinitif, c'est son « nom », comme dans le dictionnaire.";
-  else if(!/(er|ir|re|oir)$/.test(noAcc(a)))m='Un infinitif se termine par -er, -ir, -re ou -oir. Astuce : dis « Il faut … » devant.';
-  else m='Ce n\'est pas encore le bon verbe. Astuce : complète la phrase « Il faut … ».';
-  if(P.att>=2){done(0);return fbTo(fb,'bad',`La bonne réponse était : « ${esc(g.inf[0])} ».`,m+' Retiens-le pour la prochaine fois !',btn)}
-  fbTo(fb,'hint',m,'Essaie encore une fois.');
-  setTimeout(()=>{try{inp.focus();inp.select()}catch(e){}},30);
-}
-$('#iCheck').onclick=check;
-$('#iIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&P&&!P.test&&P.phase==='inf'&&$('#iIn').disabled&&$('#sPlay').classList.contains('on'))nextInf()});
-function nextInf(){if(P.k<P.n-1){P.k++;showInf()}else end()}
-
-/* ---------- test : verrouillage et correction ---------- */
-function lockTest(){
-  P.phase='lock';try{$('#iIn').blur()}catch(e){}
-  store.lock={exId:P.ex.id,title:P.ex.title,tk:P.ex.tk,text:P.ex.text,name:P.name||'',first:P.who?P.who.p:'',items:P.items,ans:P.ans,at:Date.now()};save();
-  try{const G=grade(store.lock),T=G.d.toks,ni=NOINF(P.ex.tk);
-    sendResult({classe:P.who?P.who.c:'',nom:P.who?P.who.n:'',prenom:P.who?P.who.p:(P.name||''),texte:P.ex.title||'',mode:'test',temps:labelOf(P.ex.tk),trouves:G.found,total:G.targets.length,erreurs:G.errs,infinitifs:ni?'':`${G.infGood}/${G.found}`,
-      detail:G.ev.map(e=>joinW(T,e.ids)+' : '+(e.ok?'✓':e.v)+(ni||!e.g?'':' / inf. « '+(e.ans||'—')+' »'+(e.inf==='ok'?' ✓':' ✗'))).join(' ; ')+(G.missed.length?' | oubliés : '+G.missed.map(g=>g.form).join(', '):'')})}catch(e){}
-  showLock();
-}
-function showLock(){$('#lPin').value='';$('#lErr').textContent='';$('#lMsg').textContent=((store.lock.first||store.lock.name)?(store.lock.first||store.lock.name)+', l':'L')+'ève la main et appelle ton enseignant.';show('sLock')}
-async function checkCode(c){if(c===String(store.pin||'1234'))return true;
-  if(SERVER){try{const j=await post({action:'login',code:c});if(j.ok){store.pin=c;save();return true}}catch(e){}}return false}
-const tryUnlock=async()=>{const c=$('#lPin').value;$('#lErr').textContent='Vérification…';if(await checkCode(c)){TCODE=c;showCorr(store.lock,true)}else $('#lErr').textContent='Code incorrect.'};
-$('#lOk').onclick=tryUnlock;$('#lPin').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
-
-function evalItem(d,tk,ids){
-  const T=d.toks,G=d.groups,nonV=ids.filter(i=>!T[i].v),gs=[...new Set(ids.filter(i=>T[i].v).map(i=>T[i].g))];
-  if(!gs.length)return {v:"Ce n'est pas un verbe",ok:false};
-  if(gs.length>1)return {v:'Plusieurs verbes mélangés',ok:false};
-  const g=G[gs[0]];
-  if(nonV.length)return {v:'Mots en trop : '+nonV.map(i=>T[i].x).join(' '),ok:false,g};
-  if(ids.length<g.ids.length){const r=partial(T,g,ids,tk),miss=joinW(T,g.ids.filter(i=>!ids.includes(i))),tn=tName(g);
-    if(r.kind==='pron')return {v:'Pronom oublié « '+miss+' » (verbe pronominal)',ok:false,g};
-    if(r.kind==='aux')return {v:'Auxiliaire seul — fait partie de « '+joinW(T,g.ids)+' »'+(tn?' ('+tn+')':''),ok:false,g};
-    if(r.kind==='part')return {v:'Morceau de « '+joinW(T,g.ids)+' »'+(tn?' ('+tn+')':''),ok:false,g};
-    return {v:'Verbe incomplet (il manque « '+miss+' »)',ok:false,g}}
-  if(isT(g,tk))return {v:'Correct',ok:true,g};
-  if(tk==='inf')return {v:g.t==='part'?'Participe (pas un infinitif)':'Verbe conjugué (pas un infinitif)',ok:false,g};
-  if(g.t==='inf')return {v:"Verbe à l'infinitif (non conjugué)",ok:false,g};
-  if(g.t==='part')return {v:'Participe (non conjugué)',ok:false,g};
-  return {v:'Verbe, mais pas au temps demandé'+(TK[g.t]?' (il est '+TK[g.t].art+')':''),ok:false,g};
-}
-function infOk(g,ans){if(!g||!g.inf.length)return null;const a=normA(ans||''),sols=g.inf.map(normA);
-  if(sols.includes(a))return 'ok';if(a&&sols.map(noAcc).includes(noAcc(a)))return 'acc';return 'ko'}
-let C=null;
-function grade(r){
-  const d=parse(r.text),targets=d.groups.filter(g=>isT(g,r.tk));
-  const ev=r.items.map((ids,i)=>{const e=evalItem(d,r.tk,ids);e.ids=ids;e.ans=r.ans[i]||'';e.inf=e.g?infOk(e.g,e.ans):null;return e});
-  const okG=new Set(ev.filter(e=>e.ok).map(e=>e.g.id));
-  const missed=targets.filter(g=>!okG.has(g.id));
-  const found=okG.size,errs=ev.filter(e=>!e.ok).length,infGood=ev.filter(e=>e.ok&&e.inf==='ok').length;
-  return {d,targets,ev,missed,found,errs,infGood};
-}
-function showCorr(r,live){
-  C={r,live};const G=grade(r),T=G.d.toks;
-  $('#cTitle').textContent=`Correction — ${r.name||'élève'} — ${r.title||''}`;
-  $('#cRedo').style.display=live?'':'none';$('#cClose').textContent=live?'Terminer et débloquer':'← Retour';
-  const cls={};G.ev.forEach(e=>e.ids.forEach(i=>cls[i]=e.ok?'cg':'cr'));G.missed.forEach(g=>g.ids.forEach(i=>{if(!cls[i])cls[i]='cm'}));
-  $('#cTxt').innerHTML=T.map(t=>t.w?`<span class="w${cls[t.i]?' '+cls[t.i]:''}">${esc(t.x)}</span>`:esc(t.x).replace(/\n/g,'<br>')).join('');
-  const ni=NOINF(r.tk);
-  $('#cTiles').innerHTML=`<div class="tile"><b>${G.found} / ${G.targets.length}</b><span>verbes trouvés</span></div><div class="tile"><b>${G.errs}</b><span>sélection${G.errs>1?'s':''} fausse${G.errs>1?'s':''}</span></div>`+(ni?'':`<div class="tile"><b>${G.infGood} / ${G.found}</b><span>infinitifs corrects</span></div>`);
-  const infCell=e=>e.inf==='ok'?`<span class="tag g">✓ ${esc(e.ans)}</span>`:e.inf==='acc'?`<span class="tag r">≈ ${esc(e.ans)}</span> <small>(accents ; attendu : ${esc(e.g.inf[0])})</small>`:e.inf==='ko'?`<span class="tag r">✗ ${esc(e.ans||'—')}</span> <small>(attendu : ${esc(e.g.inf[0])})</small>`:esc(e.ans||'—');
-  let h=`<table class="stack"><thead><tr><th>Sélection de l'élève</th><th>Verdict</th>${ni?'':'<th>Infinitif écrit</th>'}</tr></thead><tbody>${G.ev.map(e=>`<tr><td><b>${esc(joinW(T,e.ids))}</b></td><td><span class="tag ${e.ok?'g':'r'}">${e.ok?'✓':'✗'} ${esc(e.v)}</span></td>${ni?'':`<td>${infCell(e)}</td>`}</tr>`).join('')||'<tr><td colspan="3">Aucun verbe sélectionné.</td></tr>'}</tbody></table>`;
-  h+=G.missed.length?`<p style="margin:6px 0 4px"><b>Verbes oubliés (${G.missed.length}) :</b></p><p style="margin:0">${G.missed.map(g=>`<span class="tag" style="color:#b86e00">${esc(g.form)}</span> ${ni?'':`<small>(${esc(g.inf[0]||'')})</small>`}`).join(' · ')}</p>`:'<p class="okmsg">Aucun verbe oublié.</p>';
-  $('#cBody').innerHTML=h;show('sCorr');
-}
-function closeCorr(redo){
-  if(C.live){const r=store.lock,G=grade(r);
-    store.results.unshift({id:'r'+Date.now(),exId:r.exId,title:r.title,tk:r.tk,text:r.text,name:r.name,items:r.items,ans:r.ans,at:r.at,score:`${G.found}/${G.targets.length}`,errs:G.errs,inf:NOINF(r.tk)?'—':`${G.infGood}/${G.found}`});
-    store.results=store.results.slice(0,300);store.lock=null;save();
-    if(redo){const ex=allEx().find(x=>x.id===r.exId);if(ex)return start(applied(ex),'sHome')}
-    renderHome();show('sHome')}
-  else{renderTeach();show('sTeach')}
-}
-$('#cClose').onclick=()=>closeCorr(false);$('#cRedo').onclick=()=>closeCorr(true);
-
-/* ---------- fin (entraînement) ---------- */
-const STAR=f=>`<svg width="64" height="64" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z" fill="${f?'#ffc928':'none'}" stroke="${f?'#e0a800':'#b8c3e6'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
-function end(){
-  P.phase='end';
-  {const ni0=NOINF(P.ex.tk),G0=P.d.groups;
-   sendResult({classe:P.who?P.who.c:'',nom:P.who?P.who.n:'',prenom:P.who?P.who.p:(P.name||''),texte:P.ex.title||'',mode:'entrainement',temps:labelOf(P.ex.tk),trouves:P.found.length,total:P.n,erreurs:P.err,
-     infinitifs:ni0?'':`${P.res.filter(r=>r.st===1).length}/${P.n} du 1er coup`,
-     detail:P.found.map((gid,i)=>G0[gid].form+(ni0?'':' → '+(P.res[i]?(P.res[i].st===1?'✓':P.res[i].st===2?'✓ (2e essai)':'✗ « '+P.res[i].ans+' »'):''))).join(' ; ')})}
-  const G=P.d.groups,ni=NOINF(P.ex.tk),pts=P.res.reduce((s,r)=>s+(r.st===1?2:r.st===2?1:0),0),max=2*P.n;
-  let st=ni?(P.err<=1?3:P.err<=3?2:1):(pts/max>=.9?3:pts/max>=.6?2:1);if(!ni&&P.err>4&&st>1)st--;
-  $('#eTitle').textContent=P.ex.title||'';const fn=P.who&&P.who.p?', '+P.who.p:'';$('#eHead').textContent=(st===3?'Bravo':st===2?'Bien joué':'Bel effort')+fn+' !';
-  $('#eStars').innerHTML=[1,2,3].map(i=>STAR(i<=st)).join('');
-  const first=P.res.filter(r=>r.st===1).length;
-  $('#eHeadRow').style.display='';
-  if(ni){$('#eSum').textContent=`Tu as trouvé ${P.n} verbe${P.n>1?'s':''} à l'infinitif, avec ${P.err} erreur${P.err>1?'s':''}.`;
-    $('#eHeadRow').innerHTML='<th>Verbe trouvé</th><th></th><th></th>';
-    $('#eRows').innerHTML=P.found.map(gid=>`<tr><td><b>${esc(G[gid].form)}</b></td><td></td><td><span class="tag g">✓</span></td></tr>`).join('');return show('sEnd')}
-  $('#eHeadRow').innerHTML='<th>Verbe trouvé</th><th>Infinitif</th><th>Ta réponse</th>';
-  $('#eSum').textContent=`Tu as trouvé ${P.n} verbe${P.n>1?'s':''} (avec ${P.err} erreur${P.err>1?'s':''} de sélection) et ${first} infinitif${first>1?'s':''} du premier coup.`;
-  $('#eRows').innerHTML=P.found.map((gid,i)=>{const g=G[gid],r=P.res[i];const tag=r.st===1?'<span class="tag g">✓ du premier coup</span>':r.st===2?'<span class="tag g">✓ au 2e essai</span>':`<span class="tag r">✗ ${esc(r.ans)}</span>`;
-    return `<tr><td><b>${esc(g.form)}</b></td><td>${esc(g.inf[0]||'')}</td><td>${tag}</td></tr>`}).join('');
-  show('sEnd');
-}
-$('#eAgain').onclick=()=>start(P.ex,P.from);
-$('#eHome').onclick=()=>{renderHome();show('sHome')};
-$('#bBack').onclick=()=>{const b=$('#bBack');
-  if(P&&P.test&&P.phase!=='lock'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Quitter le test ? Touche encore';return}
-  if(P&&P.from==='sTeach'){renderTeach();show('sTeach')}else{renderHome();show('sHome')}};
-
-/* ---------- aides ---------- */
-$('#bHelpVerb').onclick=()=>{$('#mHelpBox').innerHTML=`<h2>C'est quoi un verbe ?</h2>
-<p>Le <b>verbe</b>, c'est le mot qui dit <b>ce que l'on fait</b> (courir, manger, chanter) ou <b>comment on est</b> (être, sembler, devenir).</p>
-<p><b>Pour le reconnaître :</b></p><ol>
-<li>Il change quand on change le <b>moment</b> :<br><span class="ex2">hier, j'<b>ai chanté</b> — aujourd'hui, je <b>chante</b> — demain, je <b>chanterai</b></span></li>
-<li>Il change quand on change la <b>personne</b> : je <b>chante</b>, nous <b>chantons</b>.</li>
-<li>On peut souvent mettre <b>ne … pas</b> autour : je <b>ne</b> chante <b>pas</b>.</li></ol>
-<p><b>Attention !</b> Parfois, le verbe est fait de <b>deux mots</b> : « il <b>a chanté</b> », « elle <b>est partie</b> ». Le premier mot (<b>avoir</b> ou <b>être</b>) s'appelle l'<b>auxiliaire</b>. Il faut toucher <b>les deux mots</b>, puis appuyer sur « Valider ».</p>
-<button class="primary" data-close style="width:100%">J'ai compris</button>`;openM('#mHelp')};
-$('#bHelpTense').onclick=()=>{const t=TK[P.ex.tk];const cap=t.all?'Un verbe conjugué':t.k==='inf'?'L\'infinitif':t.label[0].toUpperCase()+t.label.slice(1);
-  const note=t.k==='inf'?'<p>Attention : un verbe conjugué (il <b>mange</b>, nous <b>avons fini</b>) n\'est pas un infinitif.</p>':t.all?'<p>Attention : certains verbes conjugués ont <b>deux mots</b> (il <b>a mangé</b>, elle <b>est partie</b>). Touche les deux !</p>':t.c?'<p>C\'est un temps <b>composé</b> : sélectionne les deux mots du verbe.</p>':'<p>C\'est un temps <b>simple</b> : le verbe est fait d\'un seul mot.</p>';
-  $('#mHelpBox').innerHTML=`<h2>${esc(cap)}</h2><p>${esc(t.h||'')}</p>${t.e?`<p class="ex2">Exemples : <b>${esc(t.e)}</b></p>`:''}${note}<button class="primary" data-close style="width:100%">J'ai compris</button>`;openM('#mHelp')};
-
-/* ---------- espace enseignant ---------- */
-$('#bTeach').onclick=()=>{$('#pinIn').value='';$('#pinErr').textContent='';openM('#mPin');setTimeout(()=>$('#pinIn').focus(),50)};
-const tryPin=async()=>{const c=$('#pinIn').value;$('#pinErr').textContent='Vérification…';
-  let ok=false;if(SERVER){try{const j=await post({action:'login',code:c});ok=!!j.ok;if(ok){store.pin=c;save()}}catch(e){ok=c===String(store.pin||'1234')}}else ok=c===String(store.pin||'1234');
-  if(ok){TCODE=c;$('#pinErr').textContent='';$('#mPin').classList.remove('on');if(!cur||!allEx().some(x=>x.id===cur))cur=(allEx()[0]||{}).id||null;renderTeach();show('sTeach')}else $('#pinErr').textContent='Code incorrect.'};
-$('#pinOk').onclick=tryPin;$('#pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin()});
-let cur=null,saveT=null;
-$('#tTense').innerHTML=TENSES.filter(canTarget).map(t=>`<option value="${t.k}">${esc(t.label)}</option>`).join('');
-$('#mTense').innerHTML=TENSES.filter(t=>!t.all).map(t=>`<option value="${t.k}">${esc(t.label)}</option>`).join('');
-const curEx=()=>allEx().find(x=>x.id===cur);
-function ownEx(){let o=store.exercises.find(x=>x.id===cur);if(!o){const b=baseList().find(x=>x.id===cur);if(!b)return null;o=JSON.parse(JSON.stringify(b));store.exercises.push(o)}return o}
-function renderTeach(){
-  const ex=curEx();
-  ['#tTitle','#tMode','#tTense','#tN','#tCons','#tText','#tAutoCons','#mBtn','#tTest'].forEach(s=>$(s).disabled=!ex);
-  if(ex){$('#tTitle').value=ex.title||'';$('#tMode').value=ex.mode||'train';$('#tTense').value=ex.tk;$('#tN').value=ex.n;$('#tCons').value=consOf(ex);$('#tText').value=ex.text||'';if(ex.tk!=='all')$('#mTense').value=ex.tk;
-    $('#tNWrap').style.display=ex.mode==='test'?'none':''}
-  else ['#tTitle','#tCons','#tText'].forEach(s=>$(s).value='');
-  renderList();renderPrev();renderRes();renderReg();
-}
-function renderList(){
-  const own=id=>store.exercises.some(o=>o.id===id);
-  const tag=ex=>!isBase(ex.id)?'seulement sur cet iPad':ex.srv?(own(ex.id)?'texte de la classe, modifié ici (pas encore publié)':'texte de la classe'):own(ex.id)?'texte de base, modifié sur cet iPad':'texte de base';
-  $('#tList').innerHTML=(allEx().map(ex=>`<div class="li${ex.id===cur?' cur':''}" data-id="${esc(ex.id)}"><div><b>${esc(ex.title||'Sans titre')}${ex.mode==='test'?' <span class="badge" style="background:var(--tip);color:var(--hlink);font-size:12px">Test</span>':''}</b><small>${esc(subOf(ex))} · ${esc(tag(ex))}</small></div>
-  <button class="ghost" data-a="edit">Modifier</button>${isBase(ex.id)&&own(ex.id)?'<button class="ghost" data-a="orig">Original</button>':''}${SERVER?`<button class="primary" data-a="pub">${ex.srv&&!own(ex.id)?'Publié ✓':'Publier pour la classe'}</button>`:''}<button class="ghost" data-a="exp">Code</button><button class="danger" data-a="del">${ex.srv?'Supprimer (classe)':'Supprimer'}</button></div>`).join('')||'<p style="color:var(--soft)">Aucun texte.</p>')
-  +(SERVER&&baseList()!==BASE?BASE.filter(x=>!allEx().some(y=>y.title===x.title)).map(ex=>`<div class="li" data-id="${esc(ex.id)}" data-sample="1"><div><b>${esc(ex.title)}</b><small>texte d'exemple · pas visible des élèves</small></div><button class="primary" data-a="pub">Publier pour la classe</button></div>`).join(''):'')
-  +(store.hidden.length?`<button class="ghost" data-a="unhide">Réafficher les textes de base supprimés (${store.hidden.length})</button>`:'');
-}
-function renderRes(){
-  const R=store.results;const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('fr-BE')+' '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})};
-  $('#tRes').innerHTML=R.length?R.slice(0,60).map(r=>`<div class="li" data-rid="${esc(r.id)}"><div><b>${esc(r.name||'Sans prénom')} — ${esc(r.title||'')}</b><small>${esc(fmt(r.at))} · verbes ${esc(r.score)} · erreurs ${esc(r.errs)} · infinitifs ${esc(r.inf)}</small></div><button class="ghost" data-a="see">Voir</button><button class="danger" data-a="rdel">Supprimer</button></div>`).join('')
-  :'<p style="color:var(--soft);margin:0">Aucun test corrigé pour l\'instant.</p>';
-}
-$('#tRes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.li').dataset.rid,r=store.results.find(x=>x.id===id);if(!r)return;
-  if(b.dataset.a==='see')showCorr(r,false);
-  if(b.dataset.a==='rdel'){if(b.dataset.sure){store.results=store.results.filter(x=>x.id!==id);save();renderRes()}else{b.dataset.sure=1;b.textContent='Confirmer ?'}}});
-function renderPrev(){
-  const ex=curEx();if(!ex){$('#tPrev').innerHTML='';return}
-  const d=parse(ex.text||''),tg=d.groups.filter(g=>isT(g,ex.tk)),lab=ex.tk==='all'?'conjugué(s)':TK[ex.tk].art,test=ex.mode==='test';let h='';
-  const noInf=tg.filter(g=>!g.inf.length);
-  if(!tg.length)h+=`<div class="warn">Aucun verbe ${esc(lab)} n'est codé dans le texte.</div>`;
-  else if(test)h+=`<div class="okmsg">Test : ${tg.length} verbe(s) ${esc(lab)} à retrouver.</div>`;
-  else if(tg.length<ex.n)h+=`<div class="warn">Seulement ${tg.length} verbe(s) ${esc(lab)} : l'élève devra en trouver ${tg.length} au lieu de ${esc(ex.n)}.</div>`;
-  else h+=`<div class="okmsg">${tg.length} verbe(s) ${esc(lab)} dans le texte : l'élève doit en trouver ${esc(ex.n)}.</div>`;
-  const ef=eff();if(ef)h+=`<div class="okmsg" style="background:var(--tip)">Réglage du jour actif : les élèves chercheront ${esc(regLabel(ef))}, quel que soit le temps choisi ci-contre pour ce texte.</div>`;
-  noInf.forEach(g=>h+=`<div class="warn">Infinitif manquant pour « ${esc(g.form)} ».</div>`);
-  if(ex.tk!=='all')d.groups.filter(g=>!g.tr).forEach(g=>h+=`<div class="warn">Pas de temps indiqué pour « ${esc(g.form)} ».</div>`);
-  [...new Set(d.warn)].forEach(w=>h+=`<div class="warn">${esc(w)}</div>`);
-  if(d.groups.length)h+=`<table class="prev"><thead><tr><th>Verbe</th><th>Infinitif</th><th>Temps</th><th></th></tr></thead><tbody>${d.groups.map(g=>`<tr><td><b>${esc(g.form)}</b></td><td>${esc(g.inf.join(' / '))}</td><td>${esc(g.t?TK[g.t].label:g.tr||'—')}</td><td>${isT(g,ex.tk)?'<span class="yes">demandé</span>':''}</td></tr>`).join('')}</tbody></table>`;
-  $('#tPrev').innerHTML=`<div style="display:grid;gap:8px;margin:8px 0">${h}</div>`;
-}
-function changed(){const ex=ownEx();if(!ex)return;
-  ex.title=$('#tTitle').value;ex.mode=$('#tMode').value;ex.tk=$('#tTense').value;ex.n=+$('#tN').value;ex.text=$('#tText').value;
-  $('#tNWrap').style.display=ex.mode==='test'?'none':'';
-  if(ex.auto)$('#tCons').value=consAuto(ex);
-  save();renderList();renderPrev();$('#tSaved').textContent='Enregistré ✓';clearTimeout(saveT);saveT=setTimeout(()=>$('#tSaved').textContent='',1500)}
-['#tTitle','#tText'].forEach(s=>$(s).addEventListener('input',changed));
-['#tMode','#tTense','#tN'].forEach(s=>$(s).addEventListener('change',()=>{if($('#tTense').value!=='all')$('#mTense').value=$('#tTense').value;changed()}));
-$('#tCons').addEventListener('input',()=>{const ex=ownEx();if(!ex)return;ex.consigne=$('#tCons').value;ex.auto=false;changed()});
-$('#tAutoCons').onclick=()=>{const ex=ownEx();if(!ex)return;ex.auto=true;ex.consigne='';changed()};
-let rng=[0,0];
-document.addEventListener('selectionchange',()=>{const ta=$('#tText');if(document.activeElement===ta)rng=[ta.selectionStart,ta.selectionEnd]});
-$('#mBtn').onclick=()=>{
-  const ta=$('#tText');let [a,b]=rng;if(document.activeElement===ta)[a,b]=[ta.selectionStart,ta.selectionEnd];
-  const sel=ta.value.slice(a,b);
-  if(!sel.trim()||/[{}|]/.test(sel)){$('#tSaved').textContent='Sélectionne d\'abord un verbe dans le texte';return}
-  const lead=sel.match(/^\s*/)[0],trail=sel.match(/\s*$/)[0];
-  const code=`${lead}{${sel.trim()}|${$('#mInf').value.trim()}|${TK[$('#mTense').value].label}}${trail}`;
-  ta.value=ta.value.slice(0,a)+code+ta.value.slice(b);rng=[a+code.length,a+code.length];$('#mInf').value='';changed();
-};
-$('#tTest').onclick=()=>{const ex=curEx();if(ex)start(applied(ex),'sTeach')};
-$('#tBack').onclick=()=>{renderHome();show('sHome')};
-$('#tNew').onclick=()=>{const ex={id:'e'+Date.now(),title:'Nouveau texte',mode:'train',tk:'pc',n:5,auto:true,text:''};store.exercises.push(ex);cur=ex.id;save();renderTeach();$('#tTitle').focus()};
-$('#tList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.a==='unhide'){store.hidden=[];save();renderTeach();return}
-  const li=b.closest('.li'),id=li.dataset.id,ex=li.dataset.sample?BASE.find(x=>x.id===id):allEx().find(x=>x.id===id);
-  if(li.dataset.sample){if(b.dataset.a==='pub')publish(ex,b);return}
-  if(b.dataset.a==='edit'){cur=id;renderTeach()}
-  if(b.dataset.a==='orig'){store.exercises=store.exercises.filter(x=>x.id!==id);save();renderTeach()}
-  if(b.dataset.a==='pub'){if(ex.srv&&!store.exercises.some(o=>o.id===id))return;publish(ex,b);return}
-  if(b.dataset.a==='del'&&ex&&ex.srv){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Supprimer pour toute la classe ?';return}
-    b.textContent='…';post({action:'supprimerTexte',code:TCODE,id:ex.srvId}).then(j=>{if(!j.ok)throw 0;takeConfig(j);store.exercises=store.exercises.filter(x=>x.id!==id);if(cur===id)cur=(allEx()[0]||{}).id||null;save();renderTeach();$('#tSaved').textContent='Texte supprimé pour la classe ✓'}).catch(()=>{$('#tSaved').textContent='Échec de la suppression (réseau ou code)';renderTeach()});return}
-  if(b.dataset.a==='del'){if(b.dataset.sure){store.exercises=store.exercises.filter(x=>x.id!==id);if(isBase(id)&&!store.hidden.includes(id))store.hidden.push(id);if(cur===id)cur=(allEx()[0]||{}).id||null;save();renderTeach()}else{b.dataset.sure=1;b.textContent='Confirmer ?'}}
-  if(b.dataset.a==='exp'){const o={title:ex.title,mode:ex.mode,tk:ex.tk,n:ex.n,auto:ex.auto,consigne:ex.consigne||'',text:ex.text};
-    codeMode='exp';$('#codeH').textContent='Code du texte';$('#codeP').textContent='Copiez ce code et envoyez-le (mail, AirDrop, Teams…) vers un autre iPad, puis utilisez « Importer un code » dans l\'espace enseignant de cet iPad.';
-    $('#codeTa').value='VERBES:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));$('#codeErr').textContent='';$('#codeBtn').textContent='Copier';openM('#mCode')}
-});
-let codeMode='imp';
-$('#tImport').onclick=()=>{codeMode='imp';$('#codeH').textContent='Importer un texte';$('#codeP').textContent='Collez ici le code reçu (il commence par VERBES:).';$('#codeTa').value='';$('#codeErr').textContent='';$('#codeBtn').textContent='Importer';openM('#mCode')};
-$('#codeBtn').onclick=async()=>{const ta=$('#codeTa');
-  if(codeMode==='exp'||codeMode==='reg'){try{await navigator.clipboard.writeText(ta.value);$('#codeErr').textContent='Copié ✓'}catch(e){ta.focus();ta.select();$('#codeErr').textContent='Le texte est sélectionné : utilisez « Copier » du menu.'}return}
-  try{const raw=ta.value.trim().replace(/^VERBES:/,'');const o=JSON.parse(decodeURIComponent(escape(atob(raw))));if(typeof o.text!=='string')throw 0;
-    const ex={id:'e'+Date.now(),title:String(o.title||'Texte importé'),mode:o.mode==='test'?'test':'train',tk:TK[o.tk]&&canTarget(TK[o.tk])?o.tk:'pc',n:Math.min(5,Math.max(1,+o.n||5)),auto:o.auto!==false,consigne:String(o.consigne||''),text:o.text};
-    store.exercises.push(ex);cur=ex.id;save();$('#mCode').classList.remove('on');renderTeach()}catch(e){$('#codeErr').textContent='Ce code n\'est pas valide.'}};
-$('#tPinSave').onclick=async()=>{const v=$('#tPin').value.trim();if(v.length<3){$('#tSaved').textContent='Code trop court (3 caractères minimum)';return}
-  if(SERVER){try{const j=await post({action:'code',code:TCODE,nouveau:v});if(!j.ok)throw 0;TCODE=v}catch(e){$('#tSaved').textContent='Échec : code non changé sur le serveur';return}}
-  store.pin=v;save();$('#tPin').value='';$('#tSaved').textContent=SERVER?'Code changé pour toute la classe ✓':'Code changé sur cet iPad ✓'};
-
-/* ---------- réglage du jour : interface ---------- */
-$('#rTense').innerHTML='<option value="libre">libre (chaque texte garde son temps)</option>'+TENSES.filter(canTarget).map(t=>`<option value="${t.k}">${esc(t.label)}</option>`).join('');
-function renderReg(){
-  const cl=CLASSST==='ok'?'<b>'+esc(regLabel(CLASS))+'</b>':CLASSST==='libre'?'libre (chaque texte garde son propre temps)':CLASSST==='absent'?'pas de fichier reglages.json trouvé sur le site':CLASSST==='attente'?'lecture…':'erreur dans reglages.json : '+esc(CLASSST);
-  const lo=!store.local?'suit le réglage de la classe':store.local.free?'<b>réglage personnel : libre</b>':'<b>réglage personnel : '+esc(regLabel(store.local))+'</b>';
-  const sv=!SERVER?'non configuré (réglages via GitHub)':SRVST==='ok'?'<span class="yes">connecté</span> — '+SRV.textes.length+' texte(s), '+SRV.eleves.length+' élève(s)':SRVST==='cache'?'<b style="color:var(--bad)">injoignable</b> — dernière copie utilisée':'<b style="color:var(--bad)">erreur de connexion</b>';
-  $('#rClass').textContent=SERVER?'Enregistrer pour toute la classe':'Pour toute la classe…';
-  $('#clsBox').style.display=SERVER?'':'none';if(SERVER&&SRV){fillElTa();$('#elCount').textContent=CLASSES.map(c=>c+' : '+SRV.eleves.filter(e=>e.c===c).length).join(' · ')}
-  $('#regState').innerHTML=`<p style="margin:0 0 4px">Tableur Google : ${sv}</p><p style="margin:0 0 4px">Toute la classe : ${cl}</p><p style="margin:0 0 10px">Cet iPad : ${lo}</p>`;
-  const e=store.local&&!store.local.free?store.local:CLASS;
-  if(e){$('#rTense').value=e.tk;$('#rMode').value=e.mode;$('#rN').value=e.n}else $('#rTense').value='libre';
-  $('#rFollow').style.display=store.local?'':'none';regFields();
-}
-function regFields(){const free=$('#rTense').value==='libre';$('#rMode').disabled=$('#rN').disabled=free;$('#rNWrap').style.display=$('#rMode').value==='test'?'none':''}
-['#rTense','#rMode'].forEach(x=>$(x).addEventListener('change',regFields));
-const regVal=()=>$('#rTense').value==='libre'?{free:true}:{tk:$('#rTense').value,mode:$('#rMode').value,n:+$('#rN').value};
-$('#rLocal').onclick=()=>{store.local=regVal();save();renderTeach();$('#tSaved').textContent='Réglage appliqué à cet iPad ✓'};
-$('#rFollow').onclick=()=>{store.local=null;save();renderTeach();$('#tSaved').textContent='Cet iPad suit la classe ✓'};
-function ghEdit(){const h=location.hostname;if(!/\.github\.io$/.test(h))return null;const repo=location.pathname.split('/').filter(Boolean)[0];return repo?`https://github.com/${h.split('.')[0]}/${repo}/edit/main/reglages.json`:null}
-async function publish(ex,b){
-  b.textContent='Envoi…';const auto=ex.auto||!ex.consigne;
-  try{const j=await post({action:'texte',code:TCODE,id:ex.srvId||'',titre:ex.title,mode:ex.mode==='test'?'test':'entrainement',temps:labelOf(ex.tk),nombre:ex.n,consigne:auto?'':ex.consigne,texte:ex.text});
-    if(!j.ok)throw 0;takeConfig(j);store.exercises=store.exercises.filter(x=>x.id!==ex.id);cur='s_'+j.id;save();renderTeach();$('#tSaved').textContent='Publié pour toute la classe ✓'}
-  catch(e){$('#tSaved').textContent='Échec de l\'envoi (réseau ou code)';renderList()}}
-function fillElTa(){if(document.activeElement===$('#elTa'))return;const c=$('#elCls').value;$('#elTa').value=SRV.eleves.filter(e=>e.c===c).sort(sortEl).map(e=>e.n+' ; '+e.p).join('\n')}
-$('#elCls').innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join('');
-$('#elCls').addEventListener('change',()=>{if(SRV)fillElTa()});
-function parseEl(txt){return txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let parts=l.split(/\t|;/).map(x=>x.trim()).filter(Boolean);
-  if(parts.length<2){const w=l.split(/\s+/);parts=[w.slice(0,-1).join(' '),w[w.length-1]]}return {nom:parts[0]||'',prenom:parts[1]||''}}).filter(e=>e.nom||e.prenom)}
-$('#elSave').onclick=async()=>{const c=$('#elCls').value,L=parseEl($('#elTa').value);$('#elSave').textContent='Envoi…';
-  try{const j=await post({action:'eleves',code:TCODE,classe:c,eleves:L});if(!j.ok)throw 0;takeConfig(j);$('#tSaved').textContent=`Classe ${c} enregistrée (${L.length} élève${L.length>1?'s':''}) ✓`}catch(e){$('#tSaved').textContent='Échec de l\'envoi'}
-  $('#elSave').textContent='Enregistrer cette classe';$('#elTa').blur();renderReg()};
-$('#resCls').innerHTML='<option value="">toutes les classes</option>'+CLASSES.map(c=>`<option>${c}</option>`).join('');
-$('#resCls').addEventListener('change',()=>$('#resLoad').click());
-$('#resLoad').onclick=async()=>{$('#resLoad').textContent='Chargement…';
-  try{const j=await post({action:'resultats',code:TCODE});if(!j.ok)throw 0;const R=j.resultats||[];
-    const f=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('fr-BE')+' '+x.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})};
-    const fc=$('#resCls').value,RR=R.filter(r=>!fc||normCls(r.classe)===fc);
-    $('#resOut').innerHTML=RR.length?`<table class="prev stack"><thead><tr><th>Date</th><th>Classe</th><th>Élève</th><th>Texte</th><th>Mode</th><th>Verbes</th><th>Err.</th><th>Inf.</th></tr></thead><tbody>${RR.slice(0,200).map(r=>`<tr><td>${f(r.date)}</td><td>${esc(r.classe||'')}</td><td><b>${esc(r['prénom'])}</b> ${esc(r.nom||'')}</td><td>${esc(r.texte)}<br><small>${esc(r.temps)}</small></td><td>${esc(r.mode)}</td><td>${esc(r['verbes trouvés'])}/${esc(r['total à trouver'])}</td><td>${esc(r['erreurs de sélection'])}</td><td>${esc(r['infinitifs corrects'])}</td></tr>`).join('')}</tbody></table>`:'<p style="color:var(--soft)">Aucun résultat pour l\'instant.</p>'}
-  catch(e){$('#resOut').innerHTML='<p class="warn">Impossible de charger les résultats.</p>'}$('#resLoad').textContent='Actualiser les résultats'};
-$('#rClass').onclick=async()=>{const v=regVal();
-  if(SERVER){$('#rClass').textContent='Envoi…';
-    try{const j=await post({action:'reglage',code:TCODE,temps:v.free?'libre':labelOf(v.tk),mode:v.mode==='test'?'test':'entrainement',nombre:v.n||5});if(!j.ok)throw 0;takeConfig(j);
-      const c=parseReg(SRV.reglage);CLASS=c&&!c.err?c:null;CLASSST=CLASS?'ok':'libre';renderTeach();$('#tSaved').textContent='Réglage enregistré pour toute la classe ✓'}
-    catch(e){$('#tSaved').textContent='Échec de l\'envoi (réseau ou code)';renderReg()}return}
-  const o=v.free?{temps:'libre',mode:'entrainement',nombre:5}:{temps:TK[v.tk].label,mode:v.mode==='test'?'test':'entrainement',nombre:v.n};
-  codeMode='reg';$('#codeH').textContent='Réglage pour toute la classe';const link=ghEdit();
-  $('#codeP').innerHTML=`<b>1.</b> Touchez « Copier ».<br><b>2.</b> Ouvrez le fichier <b>reglages.json</b> sur GitHub${link?` : <a href="${esc(link)}" target="_blank" rel="noopener">ouvrir reglages.json</a>`:''}, effacez tout son contenu et collez.<br><b>3.</b> Cliquez sur « Commit changes ». Après 1 à 2 minutes, chaque iPad prend le nouveau réglage dès qu'on rouvre l'application.`;
-  $('#codeTa').value=JSON.stringify(o,null,2);$('#codeErr').textContent='';$('#codeBtn').textContent='Copier';openM('#mCode')};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadClass()});
-
-renderHome();
-if(store.lock)showLock();
-loadClass();
+  let flushing = false;
+  async function flush() {
+    if (!SERVER || flushing || !(store.pending && store.pending.length)) return;
+    flushing = true;
+    try {
+      while (store.pending.length) {
+        const j = await post(__spreadValues({ action: "resultat" }, store.pending[0]));
+        if (!j.ok) break;
+        store.pending.shift();
+        save2();
+      }
+    } catch (e) {
+    }
+    flushing = false;
+  }
+  const eff = () => store.local ? store.local.free ? null : store.local : CLASS;
+  const applied = (ex) => {
+    const e = eff();
+    return e ? __spreadProps(__spreadValues({}, ex), { tk: e.tk, mode: e.mode, n: e.n, auto: true }) : ex;
+  };
+  const regLabel = (e) => (e.tk === "all" ? "tous les verbes conjugu\xE9s" : e.tk === "inf" ? "les verbes \xE0 l'infinitif" : "les verbes " + TK[e.tk].art) + (e.mode === "test" ? " \u2014 en test" : " \u2014 en entra\xEEnement");
+  const consOf = (ex) => ex.auto || !ex.consigne ? consAuto2(ex) : ex.consigne;
+  const ELI = ["j", "l", "m", "t", "s", "n", "d", "c", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu"];
+  const WCH = "A-Za-z0-9\xC0-\xD6\xD8-\xF6\xF8-\u024F\u0152\u0153";
+  const RE = new RegExp("([" + WCH + "]+(?:['\u2019\u2010-][" + WCH + "]+)*['\u2019]?)|([^" + WCH + "]+)", "g");
+  const RE_EL = new RegExp("^([" + WCH + "]+)['\u2019](?=.)");
+  const allMatches = (re, str) => {
+    const out = [];
+    re.lastIndex = 0;
+    let m;
+    while (m = re.exec(str)) {
+      out.push(m);
+      if (m[0] === "") re.lastIndex++;
+    }
+    return out;
+  };
+  const PRON = ["se", "s'", "me", "m'", "te", "t'", "nous", "vous"];
+  const isPron = (x) => PRON.includes(x.toLowerCase().replace(/’/g, "'"));
+  const tName = (g) => g.t && TK[g.t] ? g.t === "inf" ? "\xE0 l'infinitif" : g.t === "part" ? "au participe" : TK[g.t].art : "";
+  const joinW = (T, ids) => ids.map((i, k) => T[i].x + (k < ids.length - 1 && !/['’]$/.test(T[i].x) ? " " : "")).join("");
+  document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => {
+    if (e.target === m || e.target.closest("[data-close]")) m.classList.remove("on");
+  }));
+  const PLAY = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg>';
+  const subOf = (ex) => ex.mode === "test" ? ex.tk === "all" ? "tous les verbes conjugu\xE9s" : "tous les verbes " + TK[ex.tk].art : "".concat(+ex.n, " verbe").concat(ex.n > 1 ? "s" : "", " ") + (ex.tk === "all" ? "conjugu\xE9s" : TK[ex.tk].art);
+  let WHO = null, WHOCLS = "";
+  const EL = () => SERVER && SRV ? SRV.eleves : [];
+  $("#whoBox").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.who === "change") {
+      WHO = null;
+      WHOCLS = "";
+    } else if (b.dataset.cls !== void 0) WHOCLS = b.dataset.cls;
+    else if (b.dataset.el) WHO = EL().find((x) => elKey(x) === b.dataset.el) || null;
+    renderWho2();
+  });
+  $("#exList").addEventListener("click", (e) => {
+    const b = e.target.closest(".ex");
+    if (!b) return;
+    if (EL().length && !WHO) return;
+    const ex = allEx2().find((x) => x.id === b.dataset.id);
+    if (ex) start2(applied(ex), "sHome");
+  });
+  const IC = {
+    ok: '<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#1f9d5c"/><path d="M10 17.5l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bad: '<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#d93d4a"/><path d="M11.5 11.5l11 11M22.5 11.5l-11 11" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>',
+    hint: '<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#e6b800"/><path d="M17 8a6.5 6.5 0 0 0-3.5 12v2.5h7V20A6.5 6.5 0 0 0 17 8z" fill="#fff"/><rect x="13.5" y="24" width="7" height="2.6" rx="1.3" fill="#fff"/></svg>'
+  };
+  IC.info = IC.hint;
+  let P = null;
+  const inItem = (i) => P.items.some((it) => it.includes(i));
+  $("#slots").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rm]");
+    if (!b || !P.test || P.phase !== "find") return;
+    P.items.splice(+b.dataset.rm, 1);
+    renderText2();
+    renderSlots2();
+  });
+  $("#paper").addEventListener("click", (e) => {
+    const w = e.target.closest(".w");
+    if (!w || !P || P.phase !== "find") return;
+    const t = P.d.toks[+w.dataset.i];
+    if (P.test) {
+      if (inItem(t.i)) return;
+    } else {
+      if (P.found.length >= P.n) return;
+      if (t.v && P.found.includes(t.g)) {
+        fbTo2($("#fb"), "info", "Tu as d\xE9j\xE0 trouv\xE9 ce verbe. Cherches-en un autre !");
+        return;
+      }
+    }
+    P.sel.has(t.i) ? P.sel.delete(t.i) : P.sel.add(t.i);
+    renderText2();
+    renderSel2();
+  });
+  $("#bClear").onclick = () => {
+    P.sel.clear();
+    renderText2();
+    renderSel2();
+  };
+  const VHINT = "Astuce : un verbe change quand on change le moment (hier, aujourd'hui, demain) ou la personne (je, nous\u2026).";
+  $("#bValid").onclick = () => {
+    if (!P || P.phase !== "find") return;
+    if (P.test) {
+      if (!P.sel.size) return;
+      P.items.push([...P.sel].sort((a, b) => a - b));
+      P.sel.clear();
+      renderText2();
+      renderSel2();
+      renderSlots2();
+      return;
+    }
+    if (P.found.length >= P.n) return;
+    const T = P.d.toks, G = P.d.groups, fb = $("#fb"), sel = [...P.sel].sort((a, b) => a - b), tk = P.ex.tk;
+    if (!sel.length) return fbTo2(fb, "info", "Touche d'abord un ou plusieurs mots du texte.");
+    const nonV = sel.filter((i) => !T[i].v), gs = [...new Set(sel.filter((i) => T[i].v).map((i) => T[i].g))];
+    const q = (ids) => ids.map((i) => "\xAB " + esc(T[i].x) + " \xBB").join(", ");
+    const bad = (ids, keep) => {
+      P.err++;
+      ids.forEach((i) => P.shake.add(i));
+      if (!keep) P.sel.clear();
+      else ids.forEach((i) => P.sel.delete(i));
+      renderText2();
+      renderSel2();
+    };
+    if (!gs.length) {
+      const m = sel.length === 1 ? "".concat(q(sel), " n'est pas un verbe.") : "Aucun de ces mots n'est un verbe.";
+      bad(sel);
+      return fbTo2(fb, "bad", m, VHINT);
+    }
+    if (nonV.length) {
+      bad(nonV, true);
+      return fbTo2(fb, "bad", "".concat(q(nonV), " ").concat(nonV.length > 1 ? "ne font" : "ne fait", " pas partie du verbe."), "Je l'ai retir\xE9 de ta s\xE9lection. Regarde si le reste est complet, puis valide.");
+    }
+    if (gs.length > 1) {
+      bad(sel);
+      return fbTo2(fb, "bad", "Tu as s\xE9lectionn\xE9 plusieurs verbes en m\xEAme temps.", "Choisis un seul verbe \xE0 la fois.");
+    }
+    const g = G[gs[0]];
+    if (sel.length < g.ids.length) {
+      const r = partial2(T, g, sel, tk);
+      if (r.kind === "pron" || r.kind === "piece") return fbTo2(fb, "hint", esc(r.msg), esc(r.more));
+      bad(sel);
+      return fbTo2(fb, "bad", esc(r.msg), esc(r.more));
+    }
+    if (isT(g, tk)) {
+      P.found.push(g.id);
+      P.sel.clear();
+      renderText2();
+      renderSel2();
+      renderSlots2();
+      if (P.found.length >= P.n) return NOINF(tk) ? fbTo2(fb, "ok", "Bravo ! Tu as trouv\xE9 les ".concat(P.n, " verbes."), "", ["fin", "Voir mon r\xE9sultat"]) : fbTo2(fb, "ok", "Bravo ! Tu as trouv\xE9 les ".concat(P.n, " verbes."), "Maintenant, donne leur infinitif.", ["inf", "Continuer \u2192"]);
+      return fbTo2(fb, "ok", "Bravo ! \xAB ".concat(esc(g.form), " \xBB est bien ").concat(esc(what(tk)), "."), "Encore ".concat(P.n - P.found.length, " \xE0 trouver."));
+    }
+    bad(sel);
+    if (tk === "inf") {
+      if (g.t === "part") return fbTo2(fb, "bad", "\xAB ".concat(esc(g.form), " \xBB est bien un verbe, mais c'est un participe, pas un infinitif."), "L'infinitif se termine par -er, -ir, -re ou -oir.");
+      return fbTo2(fb, "bad", "\xAB ".concat(esc(g.form), " \xBB est bien un verbe, mais il est conjugu\xE9."), "Cherche un verbe \xE0 l'infinitif, comme \xAB manger \xBB, \xAB finir \xBB ou \xAB prendre \xBB.");
+    }
+    if (g.t === "inf") return fbTo2(fb, "bad", "\xAB ".concat(esc(g.form), " \xBB est bien un verbe, mais il n'est pas conjugu\xE9 : il est \xE0 l'infinitif."), "Cherche un verbe conjugu\xE9.");
+    if (g.t === "part") return fbTo2(fb, "bad", "\xAB ".concat(esc(g.form), " \xBB est bien un verbe, mais il n'est pas conjugu\xE9 : c'est un participe."), "Cherche un verbe conjugu\xE9 avec son sujet.");
+    fbTo2(fb, "bad", "\xAB ".concat(esc(g.form), " \xBB est bien un verbe, bravo ! Mais il n'est pas conjugu\xE9 ").concat(esc(TK[tk].art), "."), "Ouvre l'aide sur le temps si tu h\xE9sites, puis cherche encore.");
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    if (b.dataset.act === "inf") startInf2();
+    if (b.dataset.act === "next") nextInf2();
+    if (b.dataset.act === "fin") end2();
+  });
+  $("#bDone").onclick = () => {
+    const b = $("#bDone");
+    if (!b.dataset.sure) {
+      b.dataset.sure = 1;
+      b.textContent = P.items.length ? "S\xFBr ? Touche encore pour continuer" : "Aucun verbe ajout\xE9. Touche encore pour finir";
+      return;
+    }
+    P.sel.clear();
+    P.name = $("#tName").value.trim() || (WHO ? fullName(WHO) : "");
+    if (!P.items.length || NOINF(P.ex.tk)) return lockTest2();
+    P.ans = P.items.map(() => "");
+    startInf2();
+  };
+  const normA = (s) => s.toLowerCase().replace(/’/g, "'").replace(/\s+/g, " ").trim();
+  $("#iPrev").onclick = () => {
+    if (!P.test || P.k === 0) return;
+    P.ans[P.k] = $("#iIn").value.trim();
+    P.k--;
+    showInf2();
+  };
+  $("#iCheck").onclick = check2;
+  $("#iIn").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      check2();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && P && !P.test && P.phase === "inf" && $("#iIn").disabled && $("#sPlay").classList.contains("on")) nextInf2();
+  });
+  async function checkCode(c) {
+    if (c === String(store.pin || "1234")) return true;
+    if (SERVER) {
+      try {
+        const j = await post({ action: "login", code: c });
+        if (j.ok) {
+          store.pin = c;
+          save2();
+          return true;
+        }
+      } catch (e) {
+      }
+    }
+    return false;
+  }
+  const tryUnlock = async () => {
+    const c = $("#lPin").value;
+    $("#lErr").textContent = "V\xE9rification\u2026";
+    if (await checkCode(c)) {
+      TCODE = c;
+      showCorr2(store.lock, true);
+    } else $("#lErr").textContent = "Code incorrect.";
+  };
+  $("#lOk").onclick = tryUnlock;
+  $("#lPin").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") tryUnlock();
+  });
+  let C = null;
+  $("#cClose").onclick = () => closeCorr2(false);
+  $("#cRedo").onclick = () => closeCorr2(true);
+  const STAR = (f) => '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z" fill="'.concat(f ? "#ffc928" : "none", '" stroke="').concat(f ? "#e0a800" : "#b8c3e6", '" stroke-width="1.4" stroke-linejoin="round"/></svg>');
+  $("#eAgain").onclick = () => start2(P.ex, P.from);
+  $("#eHome").onclick = () => {
+    renderHome2();
+    show2("sHome");
+  };
+  $("#bBack").onclick = () => {
+    const b = $("#bBack");
+    if (P && P.test && P.phase !== "lock" && !b.dataset.sure) {
+      b.dataset.sure = 1;
+      b.textContent = "Quitter le test ? Touche encore";
+      return;
+    }
+    if (P && P.from === "sTeach") {
+      renderTeach2();
+      show2("sTeach");
+    } else {
+      renderHome2();
+      show2("sHome");
+    }
+  };
+  $("#bHelpVerb").onclick = () => {
+    $("#mHelpBox").innerHTML = "<h2>C'est quoi un verbe ?</h2>\n<p>Le <b>verbe</b>, c'est le mot qui dit <b>ce que l'on fait</b> (courir, manger, chanter) ou <b>comment on est</b> (\xEAtre, sembler, devenir).</p>\n<p><b>Pour le reconna\xEEtre :</b></p><ol>\n<li>Il change quand on change le <b>moment</b> :<br><span class=\"ex2\">hier, j'<b>ai chant\xE9</b> \u2014 aujourd'hui, je <b>chante</b> \u2014 demain, je <b>chanterai</b></span></li>\n<li>Il change quand on change la <b>personne</b> : je <b>chante</b>, nous <b>chantons</b>.</li>\n<li>On peut souvent mettre <b>ne \u2026 pas</b> autour : je <b>ne</b> chante <b>pas</b>.</li></ol>\n<p><b>Attention !</b> Parfois, le verbe est fait de <b>deux mots</b> : \xAB il <b>a chant\xE9</b> \xBB, \xAB elle <b>est partie</b> \xBB. Le premier mot (<b>avoir</b> ou <b>\xEAtre</b>) s'appelle l'<b>auxiliaire</b>. Il faut toucher <b>les deux mots</b>, puis appuyer sur \xAB Valider \xBB.</p>\n<button class=\"primary\" data-close style=\"width:100%\">J'ai compris</button>";
+    openM2("#mHelp");
+  };
+  $("#bHelpTense").onclick = () => {
+    const t = TK[P.ex.tk];
+    const cap = t.all ? "Un verbe conjugu\xE9" : t.k === "inf" ? "L'infinitif" : t.label[0].toUpperCase() + t.label.slice(1);
+    const note = t.k === "inf" ? "<p>Attention : un verbe conjugu\xE9 (il <b>mange</b>, nous <b>avons fini</b>) n'est pas un infinitif.</p>" : t.all ? "<p>Attention : certains verbes conjugu\xE9s ont <b>deux mots</b> (il <b>a mang\xE9</b>, elle <b>est partie</b>). Touche les deux !</p>" : t.c ? "<p>C'est un temps <b>compos\xE9</b> : s\xE9lectionne les deux mots du verbe.</p>" : "<p>C'est un temps <b>simple</b> : le verbe est fait d'un seul mot.</p>";
+    $("#mHelpBox").innerHTML = "<h2>".concat(esc(cap), "</h2><p>").concat(esc(t.h || ""), "</p>").concat(t.e ? '<p class="ex2">Exemples : <b>'.concat(esc(t.e), "</b></p>") : "").concat(note, '<button class="primary" data-close style="width:100%">J\'ai compris</button>');
+    openM2("#mHelp");
+  };
+  $("#bTeach").onclick = () => {
+    $("#pinIn").value = "";
+    $("#pinErr").textContent = "";
+    openM2("#mPin");
+    setTimeout(() => $("#pinIn").focus(), 50);
+  };
+  const tryPin = async () => {
+    const c = $("#pinIn").value;
+    $("#pinErr").textContent = "V\xE9rification\u2026";
+    let ok = false;
+    if (SERVER) {
+      try {
+        const j = await post({ action: "login", code: c });
+        ok = !!j.ok;
+        if (ok) {
+          store.pin = c;
+          save2();
+        }
+      } catch (e) {
+        ok = c === String(store.pin || "1234");
+      }
+    } else ok = c === String(store.pin || "1234");
+    if (ok) {
+      TCODE = c;
+      $("#pinErr").textContent = "";
+      $("#mPin").classList.remove("on");
+      if (!cur || !allEx2().some((x) => x.id === cur)) cur = (allEx2()[0] || {}).id || null;
+      renderTeach2();
+      show2("sTeach");
+    } else $("#pinErr").textContent = "Code incorrect.";
+  };
+  $("#pinOk").onclick = tryPin;
+  $("#pinIn").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") tryPin();
+  });
+  let cur = null, saveT = null;
+  $("#tTense").innerHTML = TENSES.filter(canTarget).map((t) => '<option value="'.concat(t.k, '">').concat(esc(t.label), "</option>")).join("");
+  $("#mTense").innerHTML = TENSES.filter((t) => !t.all).map((t) => '<option value="'.concat(t.k, '">').concat(esc(t.label), "</option>")).join("");
+  const curEx = () => allEx2().find((x) => x.id === cur);
+  $("#tRes").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const id = b.closest(".li").dataset.rid, r = store.results.find((x) => x.id === id);
+    if (!r) return;
+    if (b.dataset.a === "see") showCorr2(r, false);
+    if (b.dataset.a === "rdel") {
+      if (b.dataset.sure) {
+        store.results = store.results.filter((x) => x.id !== id);
+        save2();
+        renderRes2();
+      } else {
+        b.dataset.sure = 1;
+        b.textContent = "Confirmer ?";
+      }
+    }
+  });
+  ["#tTitle", "#tText"].forEach((s) => $(s).addEventListener("input", changed2));
+  ["#tMode", "#tTense", "#tN"].forEach((s) => $(s).addEventListener("change", () => {
+    if ($("#tTense").value !== "all") $("#mTense").value = $("#tTense").value;
+    changed2();
+  }));
+  $("#tCons").addEventListener("input", () => {
+    const ex = ownEx2();
+    if (!ex) return;
+    ex.consigne = $("#tCons").value;
+    ex.auto = false;
+    changed2();
+  });
+  $("#tAutoCons").onclick = () => {
+    const ex = ownEx2();
+    if (!ex) return;
+    ex.auto = true;
+    ex.consigne = "";
+    changed2();
+  };
+  let rng = [0, 0];
+  document.addEventListener("selectionchange", () => {
+    const ta = $("#tText");
+    if (document.activeElement === ta) rng = [ta.selectionStart, ta.selectionEnd];
+  });
+  $("#mBtn").onclick = () => {
+    const ta = $("#tText");
+    let a = rng[0], b = rng[1];
+    if (document.activeElement === ta) {
+      a = ta.selectionStart;
+      b = ta.selectionEnd;
+    }
+    const sel = ta.value.slice(a, b);
+    if (!sel.trim() || /[{}|]/.test(sel)) {
+      $("#tSaved").textContent = "S\xE9lectionne d'abord un verbe dans le texte";
+      return;
+    }
+    const lead = sel.match(/^\s*/)[0], trail = sel.match(/\s*$/)[0];
+    const code = "".concat(lead, "{").concat(sel.trim(), "|").concat($("#mInf").value.trim(), "|").concat(TK[$("#mTense").value].label, "}").concat(trail);
+    ta.value = ta.value.slice(0, a) + code + ta.value.slice(b);
+    rng = [a + code.length, a + code.length];
+    $("#mInf").value = "";
+    changed2();
+  };
+  $("#tTest").onclick = () => {
+    const ex = curEx();
+    if (ex) start2(applied(ex), "sTeach");
+  };
+  $("#tBack").onclick = () => {
+    renderHome2();
+    show2("sHome");
+  };
+  $("#tNew").onclick = () => {
+    const ex = { id: "e" + Date.now(), title: "Nouveau texte", mode: "train", tk: "pc", n: 5, auto: true, text: "" };
+    store.exercises.push(ex);
+    cur = ex.id;
+    save2();
+    renderTeach2();
+    $("#tTitle").focus();
+  };
+  $("#tList").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.a === "unhide") {
+      store.hidden = [];
+      save2();
+      renderTeach2();
+      return;
+    }
+    const li = b.closest(".li"), id = li.dataset.id, ex = li.dataset.sample ? BASE.find((x) => x.id === id) : allEx2().find((x) => x.id === id);
+    if (li.dataset.sample) {
+      if (b.dataset.a === "pub") publish(ex, b);
+      return;
+    }
+    if (b.dataset.a === "edit") {
+      cur = id;
+      renderTeach2();
+    }
+    if (b.dataset.a === "orig") {
+      store.exercises = store.exercises.filter((x) => x.id !== id);
+      save2();
+      renderTeach2();
+    }
+    if (b.dataset.a === "pub") {
+      if (ex.srv && !store.exercises.some((o) => o.id === id)) return;
+      publish(ex, b);
+      return;
+    }
+    if (b.dataset.a === "del" && ex && ex.srv) {
+      if (!b.dataset.sure) {
+        b.dataset.sure = 1;
+        b.textContent = "Supprimer pour toute la classe ?";
+        return;
+      }
+      b.textContent = "\u2026";
+      post({ action: "supprimerTexte", code: TCODE, id: ex.srvId }).then((j) => {
+        if (!j.ok) throw 0;
+        takeConfig2(j);
+        store.exercises = store.exercises.filter((x) => x.id !== id);
+        if (cur === id) cur = (allEx2()[0] || {}).id || null;
+        save2();
+        renderTeach2();
+        $("#tSaved").textContent = "Texte supprim\xE9 pour la classe \u2713";
+      }).catch(() => {
+        $("#tSaved").textContent = "\xC9chec de la suppression (r\xE9seau ou code)";
+        renderTeach2();
+      });
+      return;
+    }
+    if (b.dataset.a === "del") {
+      if (b.dataset.sure) {
+        store.exercises = store.exercises.filter((x) => x.id !== id);
+        if (isBase(id) && !store.hidden.includes(id)) store.hidden.push(id);
+        if (cur === id) cur = (allEx2()[0] || {}).id || null;
+        save2();
+        renderTeach2();
+      } else {
+        b.dataset.sure = 1;
+        b.textContent = "Confirmer ?";
+      }
+    }
+    if (b.dataset.a === "exp") {
+      const o = { title: ex.title, mode: ex.mode, tk: ex.tk, n: ex.n, auto: ex.auto, consigne: ex.consigne || "", text: ex.text };
+      codeMode = "exp";
+      $("#codeH").textContent = "Code du texte";
+      $("#codeP").textContent = "Copiez ce code et envoyez-le (mail, AirDrop, Teams\u2026) vers un autre iPad, puis utilisez \xAB Importer un code \xBB dans l'espace enseignant de cet iPad.";
+      $("#codeTa").value = "VERBES:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+      $("#codeErr").textContent = "";
+      $("#codeBtn").textContent = "Copier";
+      openM2("#mCode");
+    }
+  });
+  let codeMode = "imp";
+  $("#tImport").onclick = () => {
+    codeMode = "imp";
+    $("#codeH").textContent = "Importer un texte";
+    $("#codeP").textContent = "Collez ici le code re\xE7u (il commence par VERBES:).";
+    $("#codeTa").value = "";
+    $("#codeErr").textContent = "";
+    $("#codeBtn").textContent = "Importer";
+    openM2("#mCode");
+  };
+  $("#codeBtn").onclick = async () => {
+    const ta = $("#codeTa");
+    if (codeMode === "exp" || codeMode === "reg") {
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        $("#codeErr").textContent = "Copi\xE9 \u2713";
+      } catch (e) {
+        ta.focus();
+        ta.select();
+        $("#codeErr").textContent = "Le texte est s\xE9lectionn\xE9 : utilisez \xAB Copier \xBB du menu.";
+      }
+      return;
+    }
+    try {
+      const raw = ta.value.trim().replace(/^VERBES:/, "");
+      const o = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      if (typeof o.text !== "string") throw 0;
+      const ex = { id: "e" + Date.now(), title: String(o.title || "Texte import\xE9"), mode: o.mode === "test" ? "test" : "train", tk: TK[o.tk] && canTarget(TK[o.tk]) ? o.tk : "pc", n: Math.min(5, Math.max(1, +o.n || 5)), auto: o.auto !== false, consigne: String(o.consigne || ""), text: o.text };
+      store.exercises.push(ex);
+      cur = ex.id;
+      save2();
+      $("#mCode").classList.remove("on");
+      renderTeach2();
+    } catch (e) {
+      $("#codeErr").textContent = "Ce code n'est pas valide.";
+    }
+  };
+  $("#tPinSave").onclick = async () => {
+    const v = $("#tPin").value.trim();
+    if (v.length < 3) {
+      $("#tSaved").textContent = "Code trop court (3 caract\xE8res minimum)";
+      return;
+    }
+    if (SERVER) {
+      try {
+        const j = await post({ action: "code", code: TCODE, nouveau: v });
+        if (!j.ok) throw 0;
+        TCODE = v;
+      } catch (e) {
+        $("#tSaved").textContent = "\xC9chec : code non chang\xE9 sur le serveur";
+        return;
+      }
+    }
+    store.pin = v;
+    save2();
+    $("#tPin").value = "";
+    $("#tSaved").textContent = SERVER ? "Code chang\xE9 pour toute la classe \u2713" : "Code chang\xE9 sur cet iPad \u2713";
+  };
+  $("#rTense").innerHTML = '<option value="libre">libre (chaque texte garde son temps)</option>' + TENSES.filter(canTarget).map((t) => '<option value="'.concat(t.k, '">').concat(esc(t.label), "</option>")).join("");
+  ["#rTense", "#rMode"].forEach((x) => $(x).addEventListener("change", regFields2));
+  const regVal = () => $("#rTense").value === "libre" ? { free: true } : { tk: $("#rTense").value, mode: $("#rMode").value, n: +$("#rN").value };
+  $("#rLocal").onclick = () => {
+    store.local = regVal();
+    save2();
+    renderTeach2();
+    $("#tSaved").textContent = "R\xE9glage appliqu\xE9 \xE0 cet iPad \u2713";
+  };
+  $("#rFollow").onclick = () => {
+    store.local = null;
+    save2();
+    renderTeach2();
+    $("#tSaved").textContent = "Cet iPad suit la classe \u2713";
+  };
+  async function publish(ex, b) {
+    b.textContent = "Envoi\u2026";
+    const auto = ex.auto || !ex.consigne;
+    try {
+      const j = await post({ action: "texte", code: TCODE, id: ex.srvId || "", titre: ex.title, mode: ex.mode === "test" ? "test" : "entrainement", temps: labelOf(ex.tk), nombre: ex.n, consigne: auto ? "" : ex.consigne, texte: ex.text });
+      if (!j.ok) throw 0;
+      takeConfig2(j);
+      store.exercises = store.exercises.filter((x) => x.id !== ex.id);
+      cur = "s_" + j.id;
+      save2();
+      renderTeach2();
+      $("#tSaved").textContent = "Publi\xE9 pour toute la classe \u2713";
+    } catch (e) {
+      $("#tSaved").textContent = "\xC9chec de l'envoi (r\xE9seau ou code)";
+      renderList2();
+    }
+  }
+  $("#elCls").innerHTML = CLASSES.map((c) => "<option>".concat(c, "</option>")).join("");
+  $("#elCls").addEventListener("change", () => {
+    if (SRV) fillElTa2();
+  });
+  $("#elSave").onclick = async () => {
+    const c = $("#elCls").value, L = parseEl2($("#elTa").value);
+    $("#elSave").textContent = "Envoi\u2026";
+    try {
+      const j = await post({ action: "eleves", code: TCODE, classe: c, eleves: L });
+      if (!j.ok) throw 0;
+      takeConfig2(j);
+      $("#tSaved").textContent = "Classe ".concat(c, " enregistr\xE9e (").concat(L.length, " \xE9l\xE8ve").concat(L.length > 1 ? "s" : "", ") \u2713");
+    } catch (e) {
+      $("#tSaved").textContent = "\xC9chec de l'envoi";
+    }
+    $("#elSave").textContent = "Enregistrer cette classe";
+    $("#elTa").blur();
+    renderReg2();
+  };
+  $("#resCls").innerHTML = '<option value="">toutes les classes</option>' + CLASSES.map((c) => "<option>".concat(c, "</option>")).join("");
+  $("#resCls").addEventListener("change", () => $("#resLoad").click());
+  $("#resLoad").onclick = async () => {
+    $("#resLoad").textContent = "Chargement\u2026";
+    try {
+      const j = await post({ action: "resultats", code: TCODE });
+      if (!j.ok) throw 0;
+      const R = j.resultats || [];
+      const f = (d) => {
+        const x = new Date(d);
+        return isNaN(x) ? esc(d) : x.toLocaleDateString("fr-BE") + " " + x.toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" });
+      };
+      const fc = $("#resCls").value, RR = R.filter((r) => !fc || normCls(r.classe) === fc);
+      $("#resOut").innerHTML = RR.length ? '<table class="prev stack"><thead><tr><th>Date</th><th>Classe</th><th>\xC9l\xE8ve</th><th>Texte</th><th>Mode</th><th>Verbes</th><th>Err.</th><th>Inf.</th></tr></thead><tbody>'.concat(RR.slice(0, 200).map((r) => "<tr><td>".concat(f(r.date), "</td><td>").concat(esc(r.classe || ""), "</td><td><b>").concat(esc(r["pr\xE9nom"]), "</b> ").concat(esc(r.nom || ""), "</td><td>").concat(esc(r.texte), "<br><small>").concat(esc(r.temps), "</small></td><td>").concat(esc(r.mode), "</td><td>").concat(esc(r["verbes trouv\xE9s"]), "/").concat(esc(r["total \xE0 trouver"]), "</td><td>").concat(esc(r["erreurs de s\xE9lection"]), "</td><td>").concat(esc(r["infinitifs corrects"]), "</td></tr>")).join(""), "</tbody></table>") : '<p style="color:var(--soft)">Aucun r\xE9sultat pour l\'instant.</p>';
+    } catch (e) {
+      $("#resOut").innerHTML = '<p class="warn">Impossible de charger les r\xE9sultats.</p>';
+    }
+    $("#resLoad").textContent = "Actualiser les r\xE9sultats";
+  };
+  $("#rClass").onclick = async () => {
+    const v = regVal();
+    if (SERVER) {
+      $("#rClass").textContent = "Envoi\u2026";
+      try {
+        const j = await post({ action: "reglage", code: TCODE, temps: v.free ? "libre" : labelOf(v.tk), mode: v.mode === "test" ? "test" : "entrainement", nombre: v.n || 5 });
+        if (!j.ok) throw 0;
+        takeConfig2(j);
+        const c = parseReg2(SRV.reglage);
+        CLASS = c && !c.err ? c : null;
+        CLASSST = CLASS ? "ok" : "libre";
+        renderTeach2();
+        $("#tSaved").textContent = "R\xE9glage enregistr\xE9 pour toute la classe \u2713";
+      } catch (e) {
+        $("#tSaved").textContent = "\xC9chec de l'envoi (r\xE9seau ou code)";
+        renderReg2();
+      }
+      return;
+    }
+    const o = v.free ? { temps: "libre", mode: "entrainement", nombre: 5 } : { temps: TK[v.tk].label, mode: v.mode === "test" ? "test" : "entrainement", nombre: v.n };
+    codeMode = "reg";
+    $("#codeH").textContent = "R\xE9glage pour toute la classe";
+    const link = ghEdit2();
+    $("#codeP").innerHTML = "<b>1.</b> Touchez \xAB Copier \xBB.<br><b>2.</b> Ouvrez le fichier <b>reglages.json</b> sur GitHub".concat(link ? ' : <a href="'.concat(esc(link), '" target="_blank" rel="noopener">ouvrir reglages.json</a>') : "", ", effacez tout son contenu et collez.<br><b>3.</b> Cliquez sur \xAB Commit changes \xBB. Apr\xE8s 1 \xE0 2 minutes, chaque iPad prend le nouveau r\xE9glage d\xE8s qu'on rouvre l'application.");
+    $("#codeTa").value = JSON.stringify(o, null, 2);
+    $("#codeErr").textContent = "";
+    $("#codeBtn").textContent = "Copier";
+    openM2("#mCode");
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) loadClass();
+  });
+  renderHome2();
+  if (store.lock) showLock2();
+  loadClass();
 }
 
 </script>
