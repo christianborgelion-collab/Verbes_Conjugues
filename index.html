@@ -403,7 +403,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return s;
   }, allEx2 = function() {
     const own = store.exercises;
-    return [...baseList().map((b) => own.find((o) => o.id === b.id) || (store.hidden.includes(b.id) ? null : __spreadProps(__spreadValues({}, b), { base: 1 }))).filter(Boolean), ...own.filter((o) => !isBase(o.id))];
+    return [...baseList().map((b) => {
+      const o = own.find((o2) => o2.id === b.id);
+      return o ? __spreadProps(__spreadValues({}, o), { lvl: b.lvl, hid: b.hid }) : null;
+    }).map((o, i) => o || (store.hidden.includes(baseList()[i].id) ? null : __spreadProps(__spreadValues({}, baseList()[i]), { base: 1 }))).filter(Boolean), ...own.filter((o) => !isBase(o.id))];
   }, parseReg2 = function(o) {
     if (!o || typeof o !== "object") return null;
     const raw = String(o.temps || ""), t = normT(raw);
@@ -508,7 +511,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }, openM2 = function(id) {
     $(id).classList.add("on");
   }, renderHome2 = function() {
-    const e = eff(), L = allEx2().map(applied).filter((ex) => !e || e.tk === "all" || parse2(ex.text).groups.some((g) => isT(g, e.tk)));
+    const lv = WHO ? lvlOf(WHO.c) : 0;
+    const e = eff(), L = allEx2().filter((ex) => !ex.hid && (!lv || !ex.lvl || ex.lvl === lv)).map(applied).filter((ex) => !e || e.tk === "all" || parse2(ex.text).groups.some((g) => isT(g, e.tk)));
     renderWho2();
     const td = $("#today");
     td.style.display = e ? "" : "none";
@@ -583,7 +587,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (P.test) {
       s.className = "slots chips";
       $("#slotLbl").textContent = P.phase === "find" ? "Mes verbes : ".concat(P.items.length) : "Mes verbes";
-      s.innerHTML = P.items.length ? P.items.map((it, i) => '<span class="chip">'.concat(esc(joinW(P.d.toks, it))).concat(P.phase === "find" ? '<button data-rm="'.concat(i, '" aria-label="Retirer">\u2715</button>') : "&nbsp;&nbsp;", "</span>")).join("") : '<span style="color:var(--soft)">Aucun verbe ajout\xE9 pour l\'instant.</span>';
+      const shown = P.phase === "find" || !P.q ? P.items : P.q.map((i) => P.items[i]);
+      s.innerHTML = shown.length ? shown.map((it, i) => '<span class="chip">'.concat(esc(joinW(P.d.toks, it))).concat(P.phase === "find" ? '<button data-rm="'.concat(i, '" aria-label="Retirer">\u2715</button>') : "&nbsp;&nbsp;", "</span>")).join("") : '<span style="color:var(--soft)">Aucun verbe ajout\xE9 pour l\'instant.</span>';
       return;
     }
     s.className = "slots";
@@ -633,14 +638,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("#iCheck").disabled = false;
     $("#iFb").className = "fb";
     if (P.test) {
-      const it = P.items[P.k];
-      $("#iStep").textContent = "Verbe ".concat(P.k + 1, " sur ").concat(P.items.length, " \u2014 \xE9cris son infinitif");
+      const it = P.items[P.q[P.k]];
+      $("#iStep").textContent = "Verbe ".concat(P.k + 1, " sur ").concat(P.q.length, " \u2014 \xE9cris son infinitif");
       $("#iCtx").innerHTML = contextIds2(it);
       $("#iForm").textContent = joinW(P.d.toks, it);
-      inp.value = P.ans[P.k] || "";
+      inp.value = P.ans[P.q[P.k]] || "";
       $("#iDots").style.display = "none";
       $("#iPrev").style.display = P.k ? "" : "none";
-      $("#iCheck").textContent = P.k === P.items.length - 1 ? "Terminer le test" : "Suivant \u2192";
+      $("#iCheck").textContent = P.k === P.q.length - 1 ? "Terminer le test" : "Suivant \u2192";
       delete $("#iCheck").dataset.sure;
     } else {
       const g = P.d.groups[P.found[P.k]];
@@ -664,8 +669,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }, dots2 = function() {
     $("#iDots").innerHTML = "Essais : " + [0, 1].map((i) => '<i class="'.concat(i < P.att ? "x" : "", '"></i>')).join("");
   }, testNext2 = function() {
-    P.ans[P.k] = $("#iIn").value.trim();
-    if (P.k < P.items.length - 1) {
+    P.ans[P.q[P.k]] = $("#iIn").value.trim();
+    if (P.k < P.q.length - 1) {
       P.k++;
       return showInf2();
     }
@@ -901,7 +906,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }, renderList2 = function() {
     const own = (id) => store.exercises.some((o) => o.id === id);
     const tag = (ex) => !isBase(ex.id) ? "seulement sur cet iPad" : ex.srv ? own(ex.id) ? "texte de la classe, modifi\xE9 ici (pas encore publi\xE9)" : "texte de la classe" : own(ex.id) ? "texte de base, modifi\xE9 sur cet iPad" : "texte de base";
-    $("#tList").innerHTML = (allEx2().map((ex) => '<div class="li'.concat(ex.id === cur ? " cur" : "", '" data-id="').concat(esc(ex.id), '"><div><b>').concat(esc(ex.title || "Sans titre")).concat(ex.mode === "test" ? ' <span class="badge" style="background:var(--tip);color:var(--hlink);font-size:12px">Test</span>' : "", "</b><small>").concat(esc(subOf(ex)), " \xB7 ").concat(esc(tag(ex)), '</small></div>\n  <button class="ghost" data-a="edit">Modifier</button>').concat(isBase(ex.id) && own(ex.id) ? '<button class="ghost" data-a="orig">Original</button>' : "").concat(SERVER ? '<button class="primary" data-a="pub">'.concat(ex.srv && !own(ex.id) ? "Publi\xE9 \u2713" : "Publier pour la classe", "</button>") : "", '<button class="ghost" data-a="exp">Code</button><button class="danger" data-a="del">').concat(ex.srv ? "Supprimer (classe)" : "Supprimer", "</button></div>")).join("") || '<p style="color:var(--soft)">Aucun texte.</p>') + (SERVER && baseList() !== BASE ? BASE.filter((x) => !allEx2().some((y) => y.title === x.title)).map((ex) => '<div class="li" data-id="'.concat(esc(ex.id), '" data-sample="1"><div><b>').concat(esc(ex.title), '</b><small>texte d\'exemple \xB7 pas visible des \xE9l\xE8ves</small></div><button class="primary" data-a="pub">Publier pour la classe</button></div>')).join("") : "") + (store.hidden.length ? '<button class="ghost" data-a="unhide">R\xE9afficher les textes de base supprim\xE9s ('.concat(store.hidden.length, ")</button>") : "");
+    $("#tList").innerHTML = (allEx2().map((ex) => '<div class="li'.concat(ex.id === cur ? " cur" : "", '" data-id="').concat(esc(ex.id), '"><div><b>').concat(esc(ex.title || "Sans titre")).concat(ex.mode === "test" ? ' <span class="badge" style="background:var(--tip);color:var(--hlink);font-size:12px">Test</span>' : "", "</b><small>").concat(esc(subOf(ex)), " \xB7 ").concat(esc(tag(ex))).concat(ex.lvl ? " \xB7 " + LVL[ex.lvl] : "").concat(ex.hid ? " \xB7 <b>masqu\xE9 pour les \xE9l\xE8ves</b>" : "", '</small></div>\n  <button class="ghost" data-a="edit">Modifier</button>').concat(isBase(ex.id) && own(ex.id) ? '<button class="ghost" data-a="orig">Original</button>' : "").concat(SERVER ? '<button class="primary" data-a="pub">'.concat(ex.srv && !own(ex.id) ? "Publi\xE9 \u2713" : "Publier pour la classe", "</button>") : "", '<button class="ghost" data-a="exp">Code</button><button class="danger" data-a="del">').concat(ex.srv ? "Supprimer (classe)" : "Supprimer", "</button></div>")).join("") || '<p style="color:var(--soft)">Aucun texte.</p>') + (SERVER && baseList() !== BASE ? BASE.filter((x) => !allEx2().some((y) => y.title === x.title)).map((ex) => '<div class="li" data-id="'.concat(esc(ex.id), '" data-sample="1"><div><b>').concat(esc(ex.title), '</b><small>texte d\'exemple \xB7 pas visible des \xE9l\xE8ves</small></div><button class="primary" data-a="pub">Publier pour la classe</button></div>')).join("") : "") + (store.hidden.length ? '<button class="ghost" data-a="unhide">R\xE9afficher les textes de base supprim\xE9s ('.concat(store.hidden.length, ")</button>") : "");
   }, renderRes2 = function() {
     const R = store.results;
     const fmt = (t) => {
@@ -1048,7 +1053,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return f && canTarget(f) ? f.k : null;
   };
   const labelOf = (tk) => TK[tk] ? TK[tk].label : "pass\xE9 compos\xE9";
-  const fromRow = (r) => ({ id: "s_" + r.id, srvId: String(r.id), title: String(r.titre || "Sans titre"), mode: /test/i.test(String(r.mode || "")) ? "test" : "train", tk: tkOf(String(r.temps || "")) || "pc", n: Math.min(5, Math.max(1, +r.nombre || 5)), auto: !r.consigne, consigne: String(r.consigne || ""), text: String(r.texte || ""), srv: 1 });
+  const lvlOf = (v) => {
+    const m = String(v || "").match(/[1-6]/);
+    return m ? Math.ceil(+m[0] / 2) : 0;
+  };
+  const LVL = ["", "P1-P2", "P3-P4", "P5-P6"];
+  const fromRow = (r) => ({ id: "s_" + r.id, srvId: String(r.id), title: String(r.titre || "Sans titre"), mode: /test/i.test(String(r.mode || "")) ? "test" : "train", tk: tkOf(String(r.temps || "")) || "pc", n: Math.min(5, Math.max(1, +r.nombre || 5)), auto: !r.consigne, consigne: String(r.consigne || ""), text: String(r.texte || ""), srv: 1, lvl: lvlOf(r.niveau), hid: /masqu/i.test(String(r["visibilit\xE9"] || r.visibilite || "")) });
   const CLASSES = ["P1", "P2", "P3", "P4", "P5", "P6"];
   const normCls = (c) => {
     const m = String(c || "").toUpperCase().match(/P?\s*([1-6])/);
@@ -1154,7 +1164,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       WHOCLS = "";
     } else if (b.dataset.cls !== void 0) WHOCLS = b.dataset.cls;
     else if (b.dataset.el) WHO = EL().find((x) => elKey(x) === b.dataset.el) || null;
-    renderWho2();
+    renderHome2();
   });
   $("#exList").addEventListener("click", (e) => {
     const b = e.target.closest(".ex");
@@ -1281,12 +1291,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     P.name = $("#tName").value.trim() || (WHO ? fullName(WHO) : "");
     if (!P.items.length || NOINF(P.ex.tk)) return lockTest2();
     P.ans = P.items.map(() => "");
+    P.q = P.items.map((it, i) => evalItem2(P.d, P.ex.tk, it).g ? i : -1).filter((i) => i >= 0);
+    if (!P.q.length) return lockTest2();
     startInf2();
   };
   const normA = (s) => s.toLowerCase().replace(/’/g, "'").replace(/\s+/g, " ").trim();
   $("#iPrev").onclick = () => {
     if (!P.test || P.k === 0) return;
-    P.ans[P.k] = $("#iIn").value.trim();
+    P.ans[P.q[P.k]] = $("#iIn").value.trim();
     P.k--;
     showInf2();
   };
