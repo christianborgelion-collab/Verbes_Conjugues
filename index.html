@@ -6,6 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Verbes">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>La chasse aux verbes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1718,12 +1721,36 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("#codeBtn").textContent = "Copier";
     openM2("#mCode");
   };
+  // Mise à jour automatique : à chaque ouverture, on relit index.html sur le site
+  // (sans cache) et on recharge si sa version est plus récente que celle en mémoire.
+  // Changer APP_VERSION à chaque modification de ce fichier.
+  const APP_VERSION = "2026-12-09a";
+  async function checkUpdate() {
+    try {
+      if (store.lock || !$("#sHome").classList.contains("on")) return;
+      const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const m = (await r.text()).match(/const APP_VERSION = "([^"]+)"/);
+      if (!m || m[1] === APP_VERSION) return;
+      if (sessionStorage.getItem("majTentee") === m[1]) return;
+      sessionStorage.setItem("majTentee", m[1]);
+      location.replace(location.pathname + "?v=" + encodeURIComponent(m[1]));
+    } catch (e) {
+    }
+  }
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) loadClass();
+    if (!document.hidden) {
+      loadClass();
+      checkUpdate();
+    }
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) checkUpdate();
   });
   renderHome2();
   if (store.lock) showLock2();
   loadClass();
+  checkUpdate();
 }
 
 </script>
