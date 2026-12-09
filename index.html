@@ -162,6 +162,7 @@ d.innerHTML='<b>Erreur du programme sur cet appareil.</b> Faites une photo de ce
     <div class="hero">
       <h2>Trouve les verbes cachés dans le texte !</h2>
       <p>Choisis un texte, surligne les verbes demandés, puis donne leur infinitif.</p>
+      <p id="appVer" style="font-size:12px;color:var(--soft);margin-top:4px">version 2026-12-09c</p>
       <svg viewBox="0 0 420 260" aria-hidden="true">
         <rect x="20" y="30" width="330" height="210" rx="18" fill="#fff" stroke="#d3e1f6" stroke-width="3"/>
         <line x1="70" y1="30" x2="70" y2="240" stroke="#f08a92" stroke-width="3"/>
@@ -1043,6 +1044,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const baseList = () => SERVER && SRV && SRV.textes && SRV.textes.length ? SRV.textes : BASE;
   const isBase = (id) => baseList().some((b) => b.id === id);
   let CLASS = null, CLASSST = "attente";
+  // Adresse du tableur Google (Apps Script), utilisée si reglages.json ne peut pas être lu.
+  const SERVEUR_PAR_DEFAUT = "https://script.google.com/macros/s/AKfycbzxGkvZ29buRgu36AFDl-yLevl1zSOCDrwVc41ob4Ln6ovTyN1em3pttY3-8VH0dtm-/exec";
   let SERVER = null, SRV = null, SRVST = "aucun", TCODE = null;
   const SKEY = "chasse-verbes-srv";
   try {
@@ -1085,6 +1088,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       jsonReg = o;
     } catch (e) {
     }
+    if (!SERVER) SERVER = SERVEUR_PAR_DEFAUT;
     if (SERVER) {
       try {
         const j = await fetch(SERVER + "?t=" + Date.now()).then((r) => r.json());
@@ -1724,7 +1728,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   // Mise à jour automatique : à chaque ouverture, on relit index.html sur le site
   // (sans cache) et on recharge si sa version est plus récente que celle en mémoire.
   // Changer APP_VERSION à chaque modification de ce fichier.
-  const APP_VERSION = "2026-12-09a";
+  const APP_VERSION = "2026-12-09c";
   async function checkUpdate() {
     try {
       if (store.lock || !$("#sHome").classList.contains("on")) return;
